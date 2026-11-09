@@ -2,13 +2,14 @@
 
 namespace MediaWiki\Extension\AchievementBadges;
 
-use ExtensionRegistry;
 use InvalidArgumentException;
 use ManualLogEntry;
 use MediaWiki\Config\Config;
 use MediaWiki\Extension\AchievementBadges\Special\SpecialAchievements;
 use MediaWiki\Extension\BetaFeatures\BetaFeatures;
-use MediaWiki\Extension\Notifications\Model\Event;
+use MediaWiki\Notification\NotificationService;
+use MediaWiki\Notification\RecipientSet;
+use MediaWiki\Notification\Types\AgentNotification;
 use MediaWiki\SpecialPage\SpecialPage;
 use MediaWiki\User\User;
 use MediaWiki\User\UserFactory;
@@ -27,17 +28,20 @@ class AchievementManager {
 	private Config $config;
 	private IConnectionProvider $dbProvider;
 	private UserFactory $userFactory;
+	private NotificationService $notificationService;
 	private LoggerInterface $logger;
 
 	public function __construct(
 		Config $config,
 		IConnectionProvider $dbProvider,
 		UserFactory $userFactory,
+		NotificationService $notificationService,
 		LoggerInterface $logger
 	) {
 		$this->config = $config;
 		$this->dbProvider = $dbProvider;
 		$this->userFactory = $userFactory;
+		$this->notificationService = $notificationService;
 		$this->logger = $logger;
 	}
 
@@ -206,13 +210,12 @@ class AchievementManager {
 		if ( $index !== null ) {
 			$suffixedKey .= "-$index";
 		}
-		if ( $notify && ExtensionRegistry::getInstance()->isLoaded( 'Echo' ) ) {
-			Event::create( [
-				'type' => Constants::EVENT_KEY_EARN,
-				'agent' => $user,
-				'extra' => [ 'key' => $suffixedKey ],
-			] );
-			$this->logger->debug( "A echo event of achievement $suffixedKey is created for $user " );
+		if ( $notify ) {
+			$this->notificationService->notify(
+				new AgentNotification( Constants::EVENT_KEY_EARN, $user, [ 'key' => $suffixedKey ] ),
+				new RecipientSet( $user )
+			);
+			$this->logger->debug( "A notification of achievement $suffixedKey is created for $user " );
 		}
 	}
 

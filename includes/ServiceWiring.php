@@ -13,6 +13,7 @@ return [
 			$services->getMainConfig(),
 			$services->getConnectionProvider(),
 			$services->getUserFactory(),
+			$services->getNotificationService(),
 			LoggerFactory::getInstance( 'AchievementBadges' )
 		);
 	},
