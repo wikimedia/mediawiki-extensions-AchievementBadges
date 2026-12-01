@@ -177,5 +177,8 @@
 	"achievementbadges-achievement-description-anniversary-12": "{{GENDER:$1|You}} have been with {{SITENAME}} for 13 years.",
 	"achievementbadges-achievement-name-come-back": "Welcome back",
 	"achievementbadges-achievement-hint-come-back": "However long the break, the way back stays open.",
-	"achievementbadges-achievement-description-come-back": "{{GENDER:$1|You}} came back after more than six months without editing."
+	"achievementbadges-achievement-description-come-back": "{{GENDER:$1|You}} came back after more than six months without editing.",
+	"achievementbadges-achievement-name-move-page": "Moving day",
+	"achievementbadges-achievement-hint-move-page": "Sometimes a page is better off under another name.",
+	"achievementbadges-achievement-description-move-page": "{{GENDER:$1|You}} moved a page."
 }

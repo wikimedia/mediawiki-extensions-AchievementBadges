@@ -182,5 +182,8 @@
 	"achievementbadges-achievement-description-anniversary-12": "{{SITENAME}}에 {{GENDER:$1|가입한}} 지 13년이 되었습니다.",
 	"achievementbadges-achievement-name-come-back": "돌아온 제비",
 	"achievementbadges-achievement-hint-come-back": "오래 쉬어도 돌아올 길은 열려 있습니다.",
-	"achievementbadges-achievement-description-come-back": "여섯 달 넘게 편집을 쉬다가 {{GENDER:$1|돌아왔습니다}}."
+	"achievementbadges-achievement-description-come-back": "여섯 달 넘게 편집을 쉬다가 {{GENDER:$1|돌아왔습니다}}.",
+	"achievementbadges-achievement-name-move-page": "이삿날",
+	"achievementbadges-achievement-hint-move-page": "더 잘 맞는 이름이 있는 문서도 있습니다.",
+	"achievementbadges-achievement-description-move-page": "문서를 {{GENDER:$1|옮겼습니다}}."
 }

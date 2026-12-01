@@ -29,6 +29,7 @@
 		"UserSaveSettings": "AchievementRegister",
 		"SaveUserOptions": "AchievementRegister",
 		"UploadComplete": "AchievementRegister",
+		"PageMoveComplete": "AchievementRegister",
 		"ChangeTagsAfterUpdateTags": "AchievementRegister"
 	},
 	"ExtensionFunctions": [

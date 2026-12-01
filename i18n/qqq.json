@@ -185,5 +185,8 @@
 	"achievementbadges-achievement-description-anniversary-12": "{{doc-achievementbadges-achievement-description}}",
 	"achievementbadges-achievement-name-come-back": "{{doc-achievementbadges-achievement-name}}",
 	"achievementbadges-achievement-hint-come-back": "{{doc-achievementbadges-achievement-hint}}",
-	"achievementbadges-achievement-description-come-back": "{{doc-achievementbadges-achievement-description}}"
+	"achievementbadges-achievement-description-come-back": "{{doc-achievementbadges-achievement-description}}",
+	"achievementbadges-achievement-name-move-page": "{{doc-achievementbadges-achievement-name}}",
+	"achievementbadges-achievement-hint-move-page": "{{doc-achievementbadges-achievement-hint}}",
+	"achievementbadges-achievement-description-move-page": "{{doc-achievementbadges-achievement-description}}"
 }

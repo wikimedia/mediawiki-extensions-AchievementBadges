@@ -31,6 +31,7 @@ class AchievementRegister implements
 	\MediaWiki\ChangeTags\Hook\ChangeTagsAfterUpdateTagsHook,
 	\MediaWiki\Extension\AchievementBadges\Hooks\BeforeCreateAchievementHook,
 	\MediaWiki\Extension\AchievementBadges\Hooks\SpecialAchievementsBeforeGetEarnedHook,
+	\MediaWiki\Hook\PageMoveCompleteHook,
 	\MediaWiki\Hook\UserEditCountUpdateHook,
 	\MediaWiki\Output\Hook\BeforePageDisplayHook,
 	\MediaWiki\Storage\Hook\PageSaveCompleteHook,
@@ -162,6 +163,10 @@ class AchievementRegister implements
 			'thresholds' => range( 1, 13 ),
 			'priority' => 600,
 		] + $this->getImages( Constants::ACHV_KEY_ANNIVERSARY, 13 );
+		$achievements[Constants::ACHV_KEY_MOVE_PAGE] = [
+			'type' => 'instant',
+			'priority' => 500,
+		] + $this->getImages( Constants::ACHV_KEY_MOVE_PAGE );
 	}
 
 	/**
@@ -254,6 +259,23 @@ class AchievementRegister implements
 		$user = $this->userFactory->newFromUserIdentity( $uploader );
 		DeferredUpdates::addCallableUpdate( function () use ( $user ) {
 			$this->achievementManager->award( Constants::ACHV_KEY_UPLOAD_FILE, $user );
+		} );
+	}
+
+	/**
+	 * Gives the page move achievement. Moving a page with its subpages or talk page runs
+	 * this hook for each page, but the achievement is given only once.
+	 *
+	 * @inheritDoc
+	 */
+	public function onPageMoveComplete( $old, $new, $user, $pageid, $redirid, $reason, $revision ) {
+		$registry = $this->config->get( Constants::CONFIG_KEY_ACHIEVEMENTS );
+		if ( !isset( $registry[Constants::ACHV_KEY_MOVE_PAGE] ) || !$user->isRegistered() ) {
+			return;
+		}
+		$user = $this->userFactory->newFromUserIdentity( $user );
+		DeferredUpdates::addCallableUpdate( function () use ( $user ) {
+			$this->achievementManager->award( Constants::ACHV_KEY_MOVE_PAGE, $user );
 		} );
 	}
 
