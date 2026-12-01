@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 512 512">
+	<defs>
+		<filter id="shadow" width="140%" height="140%" x="-20%" y="-20%">
+			<feDropShadow dx="0" dy="8" flood-color="#2E2670" flood-opacity=".45" stdDeviation="8"/>
+		</filter>
+	</defs>
+	<rect width="100%" height="100%" fill="#ACA6E4"/>
+	<circle cx="256" cy="256" r="220" fill="#C7C1F0" filter="url(#shadow)"/>
+	<circle cx="256" cy="256" r="180" fill="#8E83DD" filter="url(#shadow)"/>
+	<circle cx="256" cy="256" r="140" fill="#5144A3" filter="url(#shadow)"/>
+	<g filter="url(#shadow)">
+		<path fill="#FFD45C" d="m266 218 12 7-6 15-13-4-9 9 4 13-15 6-7-12h-12l-7 12-15-6 4-13-9-9-13 4-6-15 12-7v-12l-12-7 6-15 13 4 9-9-4-13 15-6 7 12h12l7-12 15 6-4 13 9 9 13-4 6 15-12 7z"/>
+		<circle cx="226" cy="212" r="18" fill="#5144A3"/>
+		<rect width="184" height="84" x="164" y="284" fill="#8FE3C8" rx="42"/>
+		<circle cx="306" cy="326" r="32" fill="#FFF"/>
+		<path fill="#F49AB8" d="m320 176 8 18 18 8-18 8-8 18-8-18-18-8 18-8z"/>
+	</g>
+</svg>

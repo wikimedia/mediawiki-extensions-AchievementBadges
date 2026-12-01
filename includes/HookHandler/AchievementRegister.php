@@ -167,6 +167,12 @@ class AchievementRegister implements
 			'type' => 'instant',
 			'priority' => 500,
 		] + $this->getImages( Constants::ACHV_KEY_MOVE_PAGE );
+		if ( ExtensionRegistry::getInstance()->isLoaded( 'Gadgets' ) ) {
+			$achievements[Constants::ACHV_KEY_ENABLE_GADGET] = [
+				'type' => 'instant',
+				'priority' => 500,
+			] + $this->getImages( Constants::ACHV_KEY_ENABLE_GADGET );
+		}
 	}
 
 	/**
@@ -281,24 +287,42 @@ class AchievementRegister implements
 
 	/**
 	 * Gives the dark mode achievement when the user turns on the dark mode of the DarkMode
-	 * extension, from its toggle link or from Special:Preferences.
+	 * extension, from its toggle link or from Special:Preferences, and the gadget achievement
+	 * when the user turns on any gadget of the Gadgets extension.
 	 *
 	 * @inheritDoc
 	 */
 	public function onSaveUserOptions( UserIdentity $user, array &$modifiedOptions, array $originalOptions ) {
 		$registry = $this->config->get( Constants::CONFIG_KEY_ACHIEVEMENTS );
-		if ( !isset( $registry[Constants::ACHV_KEY_DARK_MODE] ) ) {
-			return;
-		}
-		if ( empty( $modifiedOptions[Constants::PREF_KEY_DARK_MODE] ) ||
-			!empty( $originalOptions[Constants::PREF_KEY_DARK_MODE] )
+		$keys = [];
+		if ( isset( $registry[Constants::ACHV_KEY_DARK_MODE] ) &&
+			self::isTurnedOn( Constants::PREF_KEY_DARK_MODE, $modifiedOptions, $originalOptions )
 		) {
+			$keys[] = Constants::ACHV_KEY_DARK_MODE;
+		}
+		if ( isset( $registry[Constants::ACHV_KEY_ENABLE_GADGET] ) ) {
+			foreach ( $modifiedOptions as $option => $value ) {
+				if ( str_starts_with( $option, Constants::PREF_KEY_GADGET_PREFIX ) &&
+					self::isTurnedOn( $option, $modifiedOptions, $originalOptions )
+				) {
+					$keys[] = Constants::ACHV_KEY_ENABLE_GADGET;
+					break;
+				}
+			}
+		}
+		if ( !$keys ) {
 			return;
 		}
 		$user = $this->userFactory->newFromUserIdentity( $user );
-		DeferredUpdates::addCallableUpdate( function () use ( $user ) {
-			$this->achievementManager->award( Constants::ACHV_KEY_DARK_MODE, $user );
+		DeferredUpdates::addCallableUpdate( function () use ( $user, $keys ) {
+			foreach ( $keys as $key ) {
+				$this->achievementManager->award( $key, $user );
+			}
 		} );
+	}
+
+	private static function isTurnedOn( string $option, array $modifiedOptions, array $originalOptions ): bool {
+		return !empty( $modifiedOptions[$option] ) && empty( $originalOptions[$option] );
 	}
 
 	/**

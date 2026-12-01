@@ -38,6 +38,9 @@ final class Constants {
 	/** @var string Session key holding the date of the last daily check */
 	public const SESSION_KEY_DAILY_CHECK = 'AchievementBadgesDailyCheck';
 
+	/** @var string Prefix of the preferences of the Gadgets extension */
+	public const PREF_KEY_GADGET_PREFIX = 'gadget-';
+
 	/** @var string */
 	public const LOG_TYPE = 'achievementbadges';
 
@@ -115,6 +118,9 @@ final class Constants {
 
 	/** @var string */
 	public const ACHV_KEY_MOVE_PAGE = 'move-page';
+
+	/** @var string */
+	public const ACHV_KEY_ENABLE_GADGET = 'enable-gadget';
 
 	/** This class is for namespacing constants only. Forbid construction.
 	 * @return never

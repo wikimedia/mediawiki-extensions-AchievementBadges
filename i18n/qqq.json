@@ -188,5 +188,8 @@
 	"achievementbadges-achievement-description-come-back": "{{doc-achievementbadges-achievement-description}}",
 	"achievementbadges-achievement-name-move-page": "{{doc-achievementbadges-achievement-name}}",
 	"achievementbadges-achievement-hint-move-page": "{{doc-achievementbadges-achievement-hint}}",
-	"achievementbadges-achievement-description-move-page": "{{doc-achievementbadges-achievement-description}}"
+	"achievementbadges-achievement-description-move-page": "{{doc-achievementbadges-achievement-description}}",
+	"achievementbadges-achievement-name-enable-gadget": "{{doc-achievementbadges-achievement-name}}",
+	"achievementbadges-achievement-hint-enable-gadget": "{{doc-achievementbadges-achievement-hint}}",
+	"achievementbadges-achievement-description-enable-gadget": "{{doc-achievementbadges-achievement-description}}\n\nA gadget is a tool that users can turn on from their preferences."
 }

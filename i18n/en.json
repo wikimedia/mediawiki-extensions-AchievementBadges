@@ -180,5 +180,8 @@
 	"achievementbadges-achievement-description-come-back": "{{GENDER:$1|You}} came back after more than six months without editing.",
 	"achievementbadges-achievement-name-move-page": "Moving day",
 	"achievementbadges-achievement-hint-move-page": "Sometimes a page is better off under another name.",
-	"achievementbadges-achievement-description-move-page": "{{GENDER:$1|You}} moved a page."
+	"achievementbadges-achievement-description-move-page": "{{GENDER:$1|You}} moved a page.",
+	"achievementbadges-achievement-name-enable-gadget": "Tinkerer",
+	"achievementbadges-achievement-hint-enable-gadget": "{{GENDER:$1|Make}} the wiki a little more {{GENDER:$1|your}} own.",
+	"achievementbadges-achievement-description-enable-gadget": "{{GENDER:$1|You}} turned on a gadget."
 }

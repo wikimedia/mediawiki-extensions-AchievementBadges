@@ -185,5 +185,8 @@
 	"achievementbadges-achievement-description-come-back": "여섯 달 넘게 편집을 쉬다가 {{GENDER:$1|돌아왔습니다}}.",
 	"achievementbadges-achievement-name-move-page": "이삿날",
 	"achievementbadges-achievement-hint-move-page": "더 잘 맞는 이름이 있는 문서도 있습니다.",
-	"achievementbadges-achievement-description-move-page": "문서를 {{GENDER:$1|옮겼습니다}}."
+	"achievementbadges-achievement-description-move-page": "문서를 {{GENDER:$1|옮겼습니다}}.",
+	"achievementbadges-achievement-name-enable-gadget": "손재주",
+	"achievementbadges-achievement-hint-enable-gadget": "위키를 내 손에 맞게 {{GENDER:$1|고쳐}} 보세요.",
+	"achievementbadges-achievement-description-enable-gadget": "소도구를 {{GENDER:$1|켰습니다}}."
 }
