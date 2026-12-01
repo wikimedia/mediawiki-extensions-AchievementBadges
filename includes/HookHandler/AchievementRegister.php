@@ -4,6 +4,7 @@ namespace MediaWiki\Extension\AchievementBadges\HookHandler;
 
 use ApiBase;
 use Config;
+use DateTimeImmutable;
 use DeferredUpdates;
 use ExtensionRegistry;
 use File;
@@ -21,6 +22,7 @@ use MediaWiki\User\UserOptionsLookup;
 use MWTimestamp;
 use User;
 use Wikimedia\Rdbms\IConnectionProvider;
+use Wikimedia\Timestamp\ConvertibleTimestamp;
 use WikiPage;
 
 class AchievementRegister implements
@@ -30,6 +32,7 @@ class AchievementRegister implements
 	\MediaWiki\Extension\AchievementBadges\Hooks\BeforeCreateAchievementHook,
 	\MediaWiki\Extension\AchievementBadges\Hooks\SpecialAchievementsBeforeGetEarnedHook,
 	\MediaWiki\Hook\UserEditCountUpdateHook,
+	\MediaWiki\Output\Hook\BeforePageDisplayHook,
 	\MediaWiki\Storage\Hook\PageSaveCompleteHook,
 	\MediaWiki\User\Options\Hook\SaveUserOptionsHook,
 	\MediaWiki\Upload\Hook\UploadCompleteHook,
@@ -147,6 +150,11 @@ class AchievementRegister implements
 				'priority' => 500,
 			] + $this->getImages( Constants::ACHV_KEY_UPLOAD_FILE );
 		}
+		$achievements[Constants::ACHV_KEY_ANNIVERSARY] = [
+			'type' => 'stats',
+			'thresholds' => range( 1, 13 ),
+			'priority' => 600,
+		] + $this->getImages( Constants::ACHV_KEY_ANNIVERSARY, 13 );
 	}
 
 	/**
@@ -262,6 +270,57 @@ class AchievementRegister implements
 		DeferredUpdates::addCallableUpdate( function () use ( $user ) {
 			$this->achievementManager->award( Constants::ACHV_KEY_DARK_MODE, $user );
 		} );
+	}
+
+	/**
+	 * Runs the daily checks on the first page view of each day in a session, so that a
+	 * user who stays logged in for a long time is checked too. Later views of the day
+	 * only read the session.
+	 *
+	 * @inheritDoc
+	 */
+	public function onBeforePageDisplay( $out, $skin ): void {
+		$user = $out->getUser();
+		if ( !$user->isNamed() ) {
+			return;
+		}
+		$session = $out->getRequest()->getSession();
+		$today = gmdate( 'Ymd', (int)ConvertibleTimestamp::time() );
+		if ( $session->get( Constants::SESSION_KEY_DAILY_CHECK ) === $today ) {
+			return;
+		}
+		$session->set( Constants::SESSION_KEY_DAILY_CHECK, $today );
+		DeferredUpdates::addCallableUpdate( function () use ( $user ) {
+			$this->checkDailyAchievements( $user );
+		}, DeferredUpdates::POSTSEND );
+	}
+
+	/**
+	 * Checks the achievements that depend on time rather than on an action.
+	 * This is called at most once a day for each session.
+	 *
+	 * @param User $user
+	 */
+	private function checkDailyAchievements( User $user ): void {
+		if ( !$this->achievementManager->canEarn( $user ) ) {
+			return;
+		}
+		$this->checkAnniversaryAchievement( $user );
+	}
+
+	private function checkAnniversaryAchievement( User $user ): void {
+		$registration = $user->getRegistration();
+		if ( !$registration ) {
+			return;
+		}
+		$registered = ConvertibleTimestamp::convert( TS_UNIX, $registration );
+		$registered = new DateTimeImmutable( "@$registered" );
+		$now = new DateTimeImmutable( '@' . ConvertibleTimestamp::time() );
+		$years = $registered->diff( $now )->y;
+		if ( $years < 1 ) {
+			return;
+		}
+		$this->achievementManager->awardForStats( Constants::ACHV_KEY_ANNIVERSARY, $user, $years );
 	}
 
 	/**

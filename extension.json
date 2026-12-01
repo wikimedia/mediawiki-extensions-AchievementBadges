@@ -20,6 +20,7 @@
 		"ContributionsToolLinks": "Main",
 		"MediaWikiServices": "MediaWikiServices",
 		"APIAfterExecute": "AchievementRegister",
+		"BeforePageDisplay": "AchievementRegister",
 		"BeforeCreateAchievement": "AchievementRegister",
 		"LocalUserCreated": "AchievementRegister",
 		"PageSaveComplete": "AchievementRegister",

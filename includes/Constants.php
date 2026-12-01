@@ -35,6 +35,9 @@ final class Constants {
 	/** @var string The preference of the DarkMode extension */
 	public const PREF_KEY_DARK_MODE = 'darkmode';
 
+	/** @var string Session key holding the date of the last daily check */
+	public const SESSION_KEY_DAILY_CHECK = 'AchievementBadgesDailyCheck';
+
 	/** @var string */
 	public const LOG_TYPE = 'achievementbadges';
 
@@ -103,6 +106,9 @@ final class Constants {
 
 	/** @var string */
 	public const ACHV_KEY_UPLOAD_FILE = 'upload-file';
+
+	/** @var string */
+	public const ACHV_KEY_ANNIVERSARY = 'anniversary';
 
 	/** This class is for namespacing constants only. Forbid construction.
 	 * @return never

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 512 512">
+	<defs>
+		<filter id="shadow" width="140%" height="140%" x="-20%" y="-20%">
+			<feDropShadow dx="0" dy="8" flood-color="#2E2670" flood-opacity=".45" stdDeviation="8"/>
+		</filter>
+	</defs>
+	<rect width="100%" height="100%" fill="#ACA6E4"/>
+	<circle cx="256" cy="256" r="220" fill="#C7C1F0" filter="url(#shadow)"/>
+	<circle cx="256" cy="256" r="180" fill="#8E83DD" filter="url(#shadow)"/>
+	<circle cx="256" cy="256" r="140" fill="#5144A3" filter="url(#shadow)"/>
+	<g filter="url(#shadow)" transform="translate(-38.4 -44.6)scale(1.15)">
+		<rect width="220" height="12" x="146" y="346" fill="#E3E5EE" rx="6"/>
+		<rect width="200" height="50" x="156" y="300" fill="#FFF" rx="10"/>
+		<path fill="#F49AB8" d="M156 310a10 10 0 0 1 10-10h180a10 10 0 0 1 10 10v12a20 10 0 0 1-40 0 20 18 0 0 1-40 0 20 10 0 0 1-40 0 20 18 0 0 1-40 0 20 10 0 0 1-40 0z"/>
+		<path fill="#FFD45C" d="M156 330h200v10H156z"/>
+		<rect width="140" height="48" x="186" y="256" fill="#FFF" rx="10"/>
+		<path fill="#8FE3C8" d="M186 266a10 10 0 0 1 10-10h120a10 10 0 0 1 10 10v12a23.333 10 0 0 1-46.667 0 23.333 18 0 0 1-46.666 0A23.333 10 0 0 1 186 278z"/>
+		<path fill="#F49AB8" d="M186 284h140v10H186z"/>
+		<rect width="100" height="38" x="206" y="222" fill="#FFF" rx="10"/>
+		<path fill="#FFD45C" d="M206 232a10 10 0 0 1 10-10h80a10 10 0 0 1 10 10v12a16.667 10 0 0 1-33.333 0 16.667 18 0 0 1-33.334 0A16.667 10 0 0 1 206 244z"/>
+		<path fill="#8FE3C8" d="M232 170h14v54h-14v-36l-9 6v-14z"/>
+		<path fill="#8FE3C8" fill-rule="evenodd" d="M276 168a19 28 0 1 1 0 56 19 28 0 1 1 0-56m0 13a7 15 0 1 0 0 30 7 15 0 1 0 0-30"/>
+		<path fill="#4A3F2C" d="M237.5 162h3v8h-3z"/>
+		<path fill="#FFD45C" d="M239 130c8 10 11 16 11 22a11 11 0 0 1-22 0c0-6 3-12 11-22"/>
+		<path fill="#F5B83D" d="M239 144c4 5 5 8 5 11a5 5 0 0 1-10 0c0-3 1-6 5-11"/>
+		<path fill="#4A3F2C" d="M274.5 160h3v8h-3z"/>
+		<path fill="#FFD45C" d="M276 128c8 10 11 16 11 22a11 11 0 0 1-22 0c0-6 3-12 11-22"/>
+		<path fill="#F5B83D" d="M276 142c4 5 5 8 5 11a5 5 0 0 1-10 0c0-3 1-6 5-11"/>
+		<path fill="#FFF" d="m178 182 4.2 9.8 9.8 4.2-9.8 4.2-4.2 9.8-4.2-9.8-9.8-4.2 9.8-4.2zm156-14 5.4 12.6L352 186l-12.6 5.4L334 204l-5.4-12.6L316 186l12.6-5.4zm22 59 2.7 6.3 6.3 2.7-6.3 2.7-2.7 6.3-2.7-6.3-6.3-2.7 6.3-2.7z"/>
+	</g>
+</svg>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 512 512">
+	<defs>
+		<filter id="shadow" width="140%" height="140%" x="-20%" y="-20%">
+			<feDropShadow dx="0" dy="8" flood-color="#2E2670" flood-opacity=".45" stdDeviation="8"/>
+		</filter>
+	</defs>
+	<rect width="100%" height="100%" fill="#ACA6E4"/>
+	<circle cx="256" cy="256" r="220" fill="#C7C1F0" filter="url(#shadow)"/>
+	<circle cx="256" cy="256" r="180" fill="#8E83DD" filter="url(#shadow)"/>
+	<circle cx="256" cy="256" r="140" fill="#5144A3" filter="url(#shadow)"/>
+	<g filter="url(#shadow)" transform="translate(-38.4 -44.6)scale(1.15)">
+		<path fill="#F49AB8" d="M204 288h104l-14 64h-76z"/>
+		<path fill="none" stroke="#E57FA2" stroke-linecap="round" stroke-width="6" d="m230 296 4 48m22-48v48m26-48-4 48"/>
+		<circle cx="228" cy="280" r="26" fill="#FFF"/>
+		<circle cx="284" cy="280" r="26" fill="#FFF"/>
+		<circle cx="256" cy="262" r="32" fill="#FFF"/>
+		<rect width="128" height="20" x="192" y="280" fill="#FFF" rx="10"/>
+		<rect width="12" height="5" x="220" y="269.5" fill="#FFD45C" rx="2.5" transform="rotate(30 226 272)"/>
+		<rect width="12" height="5" x="244" y="249.5" fill="#8FE3C8" rx="2.5" transform="rotate(-20 250 252)"/>
+		<rect width="12" height="5" x="270" y="265.5" fill="#9ED2F5" rx="2.5" transform="rotate(60 276 268)"/>
+		<rect width="12" height="5" x="290" y="283.5" fill="#F49AB8" rx="2.5" transform="rotate(-40 296 286)"/>
+		<rect width="12" height="5" x="234" y="285.5" fill="#FFD45C" rx="2.5" transform="rotate(10 240 288)"/>
+		<rect width="12" height="5" x="260" y="289.5" fill="#8FE3C8" rx="2.5" transform="rotate(-70 266 292)"/>
+		<rect width="10" height="40" x="251" y="196" fill="#9ED2F5" rx="3"/>
+		<path fill="#FFD45C" d="M256 162c8 10 11 16 11 22a11 11 0 0 1-22 0c0-6 3-12 11-22"/>
+		<path fill="#F5B83D" d="M256 176c4 5 5 8 5 11a5 5 0 0 1-10 0c0-3 1-6 5-11"/>
+	</g>
+</svg>
