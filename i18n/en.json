@@ -12,6 +12,7 @@
 	"special-achievements-header-not-earning-achievements": "Not {{GENDER:$1|earning}} achievements",
 	"achievement-earned-at": "{{GENDER:$1|Earned}} at $2",
 	"achievement-earned-at-tooltip": "$2, at $1",
+	"achievementbadges-earned-percentage": "Earned by $1% of users",
 	"special-shareachievement": "Share achievement badge",
 	"special-shareachievement-invalid": "Invalid access",
 	"special-shareachievement-invalid-username": "Invalid username",

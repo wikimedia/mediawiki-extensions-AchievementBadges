@@ -2,7 +2,9 @@
 
 namespace MediaWiki\Extension\AchievementBadges\HookHandler;
 
+use MediaWiki\Extension\AchievementBadges\AchievementStatistics;
 use MediaWiki\MediaWikiServices as MediaWikiMediaWikiServices;
+use Wikimedia\Rdbms\IDatabase;
 
 class MediaWikiServices implements \MediaWiki\Hook\MediaWikiServicesHook {
 
@@ -33,7 +35,12 @@ class MediaWikiServices implements \MediaWiki\Hook\MediaWikiServicesHook {
 	}
 
 	public static function onExtensionFunction() {
-		global $wgAchievementBadgesAchievements;
+		global $wgAchievementBadgesAchievements, $wgSpecialPageCacheUpdates;
+
+		$wgSpecialPageCacheUpdates[AchievementStatistics::QUERY_CACHE_TYPE] = static function ( IDatabase $dbw ) {
+			MediaWikiMediaWikiServices::getInstance()->getService( 'AchievementBadgesAchievementStatistics' )
+				->updateQueryCache( $dbw );
+		};
 
 		$services = MediaWikiMediaWikiServices::getInstance();
 		$hookRunner = $services->get( 'AchievementBadgesHookRunner' );

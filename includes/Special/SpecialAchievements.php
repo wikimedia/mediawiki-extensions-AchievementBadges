@@ -4,6 +4,7 @@ namespace MediaWiki\Extension\AchievementBadges\Special;
 
 use LogEntryBase;
 use MediaWiki\Extension\AchievementBadges\Achievement;
+use MediaWiki\Extension\AchievementBadges\AchievementStatistics;
 use MediaWiki\Extension\AchievementBadges\Constants;
 use MediaWiki\Extension\AchievementBadges\Hooks\HookRunner;
 use MediaWiki\Extension\BetaFeatures\BetaFeatures;
@@ -25,6 +26,7 @@ class SpecialAchievements extends SpecialPage {
 
 	public const PAGE_NAME = 'Achievements';
 
+	private AchievementStatistics $statistics;
 	private HookRunner $hookRunner;
 	private IConnectionProvider $dbProvider;
 	private UserFactory $userFactory;
@@ -32,12 +34,17 @@ class SpecialAchievements extends SpecialPage {
 	private LoggerInterface $logger;
 	private ?User $target = null;
 
+	/** @var array<string,float>|null */
+	private ?array $earnedPercentages = null;
+
 	public function __construct(
+		AchievementStatistics $statistics,
 		HookRunner $hookRunner,
 		IConnectionProvider $dbProvider,
 		UserFactory $userFactory
 	) {
 		parent::__construct( self::PAGE_NAME );
+		$this->statistics = $statistics;
 		$this->hookRunner = $hookRunner;
 		$this->dbProvider = $dbProvider;
 		$this->userFactory = $userFactory;
@@ -79,6 +86,7 @@ class SpecialAchievements extends SpecialPage {
 			return $a - $b;
 		} );
 
+		$this->earnedPercentages = $this->statistics->getEarnedPercentages();
 		$this->hookRunner->onSpecialAchievementsBeforeGetEarned( $target );
 		$earnedAchvs = $target->isAnon() ? [] : $this->getEarnedAchievementData( $target );
 		$this->logger->debug( "User $target achieved " . count( $earnedAchvs ) . ' (' .
@@ -165,6 +173,12 @@ class SpecialAchievements extends SpecialPage {
 			];
 		} else {
 			$data['html-hint'] = $this->msg( "achievementbadges-achievement-hint-$key", $user->getName() )->parse();
+		}
+
+		if ( isset( $this->earnedPercentages[$key] ) ) {
+			$data['text-earned-percentage'] = $this->msg( 'achievementbadges-earned-percentage' )
+				->numParams( round( $this->earnedPercentages[$key], 1 ) )
+				->text();
 		}
 
 		return $data;

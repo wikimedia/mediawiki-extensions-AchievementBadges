@@ -16,6 +16,15 @@ return [
 			LoggerFactory::getInstance( 'AchievementBadges' )
 		);
 	},
+	'AchievementBadgesAchievementStatistics' => static function (
+		MediaWikiServices $services
+	): AchievementStatistics {
+		return new AchievementStatistics(
+			$services->getMainConfig(),
+			$services->getConnectionProvider(),
+			$services->getMainWANObjectCache()
+		);
+	},
 	'AchievementBadgesHookRunner' => static function ( MediaWikiServices $services ): HookRunner {
 		return new HookRunner( $services->getHookContainer() );
 	},

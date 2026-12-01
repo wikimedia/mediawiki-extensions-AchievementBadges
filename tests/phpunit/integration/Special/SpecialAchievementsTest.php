@@ -6,6 +6,7 @@ use MediaWiki\Extension\AchievementBadges\Achievement;
 use MediaWiki\Extension\AchievementBadges\Constants;
 use MediaWiki\Extension\AchievementBadges\Hooks\HookRunner;
 use MediaWiki\Extension\AchievementBadges\Special\SpecialAchievements;
+use MediaWiki\MainConfigNames;
 use MWException;
 use SpecialPageTestBase;
 use User;
@@ -25,6 +26,7 @@ class SpecialAchievementsTest extends SpecialPageTestBase {
 	protected function newSpecialPage() {
 		$services = $this->getServiceContainer();
 		return new SpecialAchievements(
+			$services->getService( 'AchievementBadgesAchievementStatistics' ),
 			$this->createMock( HookRunner::class ),
 			$services->getConnectionProvider(),
 			$services->getUserFactory()
@@ -184,4 +186,22 @@ class SpecialAchievementsTest extends SpecialPageTestBase {
 			'Achieved achievement should be shown on Special:Achievements' );
 	}
 
+	public function testEarnedPercentage() {
+		$key = 'special-test';
+		$this->overrideConfigValues( [
+			Constants::CONFIG_KEY_ENABLE_BETA_FEATURE => false,
+			Constants::CONFIG_KEY_ACHIEVEMENTS => [
+				$key => [ 'type' => 'stats', 'thresholds' => [ 1, 10 ] ],
+			],
+			MainConfigNames::MiserMode => false,
+		] );
+		$user = $this->getTestUser()->getUser();
+		Achievement::sendStats( [ 'key' => $key, 'user' => $user, 'stats' => 1 ] );
+
+		[ $html, ] = $this->executeSpecialPage( '', null, 'qqx', $user );
+		$this->assertStringContainsString( '(achievementbadges-earned-percentage: 100)', $html,
+			'The earned achievement shows its share' );
+		$this->assertStringContainsString( '(achievementbadges-earned-percentage: 0)', $html,
+			'A level nobody earned shows 0%' );
+	}
 }
