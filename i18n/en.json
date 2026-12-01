@@ -174,5 +174,8 @@
 	"achievementbadges-achievement-description-anniversary-11": "{{GENDER:$1|You}} have been with {{SITENAME}} for 12 years.",
 	"achievementbadges-achievement-name-anniversary-12": "Big Candle and Three",
 	"achievementbadges-achievement-hint-anniversary-12": "The small candles are adding up again.",
-	"achievementbadges-achievement-description-anniversary-12": "{{GENDER:$1|You}} have been with {{SITENAME}} for 13 years."
+	"achievementbadges-achievement-description-anniversary-12": "{{GENDER:$1|You}} have been with {{SITENAME}} for 13 years.",
+	"achievementbadges-achievement-name-come-back": "Welcome back",
+	"achievementbadges-achievement-hint-come-back": "However long the break, the way back stays open.",
+	"achievementbadges-achievement-description-come-back": "{{GENDER:$1|You}} came back after more than six months without editing."
 }

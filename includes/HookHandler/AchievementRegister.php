@@ -64,6 +64,9 @@ class AchievementRegister implements
 		$this->userOptionsLookup = $userOptionsLookup;
 	}
 
+	/** How long a user must not have edited to get the come-back achievement: six months */
+	private const COME_BACK_AWAY_SECONDS = 183 * 86400;
+
 	private const WEEKDAYS = [
 		Constants::ACHV_KEY_CONTRIBS_SUNDAY,
 		Constants::ACHV_KEY_CONTRIBS_MONDAY,
@@ -144,6 +147,10 @@ class AchievementRegister implements
 				'priority' => 500,
 			] + $this->getImages( Constants::ACHV_KEY_DARK_MODE );
 		}
+		$achievements[Constants::ACHV_KEY_COME_BACK] = [
+			'type' => 'instant',
+			'priority' => 500,
+		] + $this->getImages( Constants::ACHV_KEY_COME_BACK );
 		if ( $config->get( MainConfigNames::EnableUploads ) ) {
 			$achievements[Constants::ACHV_KEY_UPLOAD_FILE] = [
 				'type' => 'instant',
@@ -306,6 +313,7 @@ class AchievementRegister implements
 			return;
 		}
 		$this->checkAnniversaryAchievement( $user );
+		$this->checkComeBackAchievement( $user );
 	}
 
 	private function checkAnniversaryAchievement( User $user ): void {
@@ -430,6 +438,29 @@ class AchievementRegister implements
 				);
 			}
 		}
+	}
+
+	/**
+	 * Gives the come-back achievement when a user who has not edited for a long time visits
+	 * the wiki again. The visit counts even before the user edits again, so a user who comes
+	 * back only to read also gets it.
+	 *
+	 * @param User $user
+	 */
+	private function checkComeBackAchievement( User $user ): void {
+		$registry = $this->config->get( Constants::CONFIG_KEY_ACHIEVEMENTS );
+		if ( !isset( $registry[Constants::ACHV_KEY_COME_BACK] ) ) {
+			return;
+		}
+		$lastEdit = $this->userEditTracker->getLatestEditTimestamp( $user );
+		if ( $lastEdit === false ) {
+			return;
+		}
+		$awaySince = ConvertibleTimestamp::time() - self::COME_BACK_AWAY_SECONDS;
+		if ( (int)ConvertibleTimestamp::convert( TS_UNIX, $lastEdit ) > $awaySince ) {
+			return;
+		}
+		$this->achievementManager->award( Constants::ACHV_KEY_COME_BACK, $user );
 	}
 
 	/** @inheritDoc */

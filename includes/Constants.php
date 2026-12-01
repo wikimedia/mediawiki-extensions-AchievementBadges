@@ -110,6 +110,9 @@ final class Constants {
 	/** @var string */
 	public const ACHV_KEY_ANNIVERSARY = 'anniversary';
 
+	/** @var string */
+	public const ACHV_KEY_COME_BACK = 'come-back';
+
 	/** This class is for namespacing constants only. Forbid construction.
 	 * @return never
 	 * @throws FatalError
