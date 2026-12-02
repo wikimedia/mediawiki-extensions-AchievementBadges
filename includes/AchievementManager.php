@@ -15,6 +15,7 @@ use MediaWiki\User\UserFactory;
 use MediaWiki\User\UserIdentity;
 use Psr\Log\LoggerInterface;
 use Wikimedia\Rdbms\IConnectionProvider;
+use Wikimedia\Timestamp\ConvertibleTimestamp;
 
 /**
  * Awards achievements to users.
@@ -77,9 +78,19 @@ class AchievementManager {
 	 * @param string $key Key of an achievement with the type 'stats'
 	 * @param UserIdentity $user The user who earned the achievement
 	 * @param int $stats The user's current value for the achievement
+	 * @param callable|null $getTimestamp Returns the time when the given threshold was
+	 *  reached, as a timestamp in any format ConvertibleTimestamp accepts. The achievement
+	 *  is recorded at that time instead of now. Useful when the value grows with time, so
+	 *  that levels found late are not all recorded at the same moment.
+	 *  Signature: function ( int $threshold ): string
 	 * @throws InvalidArgumentException If the achievement is not a stats achievement
 	 */
-	public function awardForStats( string $key, UserIdentity $user, int $stats ): void {
+	public function awardForStats(
+		string $key,
+		UserIdentity $user,
+		int $stats,
+		?callable $getTimestamp = null
+	): void {
 		$user = $this->userFactory->newFromUserIdentity( $user );
 		if ( !$this->canEarn( $user ) ) {
 			$this->logger->debug( 'The user cannot use AchievementBadges' );
@@ -105,7 +116,8 @@ class AchievementManager {
 		for ( $i = $earned; $i < $numThresholds; $i++ ) {
 			if ( $stats >= $thresholds[$i] ) {
 				$this->logger->debug( $user->getName() . " exceeds {$i}-index threshold of $key" );
-				$this->awardInternal( $key, $user, $i );
+				$timestamp = $getTimestamp ? $getTimestamp( $thresholds[$i] ) : null;
+				$this->awardInternal( $key, $user, $i, $timestamp );
 			} else {
 				break;
 			}
@@ -155,9 +167,17 @@ class AchievementManager {
 		return $registry[$key];
 	}
 
-	private function awardInternal( string $key, User $user, ?int $index = null ): void {
+	private function awardInternal(
+		string $key,
+		User $user,
+		?int $index = null,
+		?string $timestamp = null
+	): void {
 		$logEntry = new ManualLogEntry( Constants::LOG_TYPE, $key );
 		$logEntry->setPerformer( $user );
+		if ( $timestamp !== null ) {
+			$logEntry->setTimestamp( ConvertibleTimestamp::convert( TS_MW, $timestamp ) );
+		}
 		$logEntry->setTarget( SpecialPage::getTitleFor( SpecialAchievements::PAGE_NAME ) );
 		$params = [
 			'4::key' => $key,

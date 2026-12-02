@@ -374,7 +374,13 @@ class AchievementRegister implements
 		if ( $years < 1 ) {
 			return;
 		}
-		$this->achievementManager->awardForStats( Constants::ACHV_KEY_ANNIVERSARY, $user, $years );
+		// Record each level at its anniversary, as several levels can be found at once
+		$this->achievementManager->awardForStats(
+			Constants::ACHV_KEY_ANNIVERSARY,
+			$user,
+			$years,
+			static fn ( int $threshold ) => $registered->modify( "+$threshold years" )->format( 'U' )
+		);
 	}
 
 	/**

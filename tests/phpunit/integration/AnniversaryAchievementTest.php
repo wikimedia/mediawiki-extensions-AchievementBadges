@@ -74,6 +74,30 @@ class AnniversaryAchievementTest extends MediaWikiIntegrationTestCase {
 		DeferredUpdates::doUpdates();
 	}
 
+	public function testEachLevelIsRecordedAtItsAnniversary() {
+		$user = $this->newUserRegisteredAt( '20200301123456' );
+
+		$this->viewPage( $user, new FauxRequest(), '20230302000000' );
+
+		$dbr = $this->getServiceContainer()->getConnectionProvider()->getReplicaDatabase();
+		$timestamps = $dbr->newSelectQueryBuilder()
+			->select( 'log_timestamp' )
+			->from( 'logging' )
+			->join( 'actor', null, 'actor_id = log_actor' )
+			->where( [
+				'log_type' => Constants::LOG_TYPE,
+				'log_action' => Constants::ACHV_KEY_ANNIVERSARY,
+				'actor_user' => $user->getId(),
+			] )
+			->orderBy( 'log_id' )
+			->caller( __METHOD__ )
+			->fetchFieldValues();
+		$this->assertSame(
+			[ '20210301123456', '20220301123456', '20230301123456' ],
+			$timestamps
+		);
+	}
+
 	public function testEachPassedAnniversaryIsAchieved() {
 		$user = $this->newUserRegisteredAt( '20200301000000' );
 
