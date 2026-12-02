@@ -18,6 +18,7 @@
 	"special-achievements-header-not-earning-achievements": "{{GENDER:$1|달성할}} 수 있는 도전과제",
 	"achievement-earned-at": "$2 {{GENDER:$1|달성}}",
 	"achievement-earned-at-tooltip": "$1 $2",
+	"achievementbadges-earned-percentage": "사용자 $1%가 달성",
 	"special-shareachievement": "도전과제 배지 공유",
 	"special-shareachievement-invalid": "올바르지 않은 접근입니다.",
 	"special-shareachievement-invalid-username": "올바르지 않은 사용자 이름입니다",
