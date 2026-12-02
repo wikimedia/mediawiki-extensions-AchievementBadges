@@ -41,6 +41,9 @@ final class Constants {
 	/** @var string Prefix of the preferences of the Gadgets extension */
 	public const PREF_KEY_GADGET_PREFIX = 'gadget-';
 
+	/** @var int How long a user must not have edited to get the come-back achievement: six months */
+	public const COME_BACK_AWAY_SECONDS = 183 * 86400;
+
 	/** @var string */
 	public const LOG_TYPE = 'achievementbadges';
 

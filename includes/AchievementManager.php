@@ -48,9 +48,16 @@ class AchievementManager {
 	 * @param UserIdentity $user The user who earned the achievement
 	 * @param string|null $timestamp When the user earned it, if not now. Any format
 	 *  ConvertibleTimestamp accepts.
+	 * @param bool $notify Whether to notify the user. Achievements found from past
+	 *  records are given without a notification.
 	 * @throws InvalidArgumentException If the achievement is not an instant achievement
 	 */
-	public function award( string $key, UserIdentity $user, ?string $timestamp = null ): void {
+	public function award(
+		string $key,
+		UserIdentity $user,
+		?string $timestamp = null,
+		bool $notify = true
+	): void {
 		$user = $this->userFactory->newFromUserIdentity( $user );
 		if ( !$this->canEarn( $user ) ) {
 			return;
@@ -71,7 +78,7 @@ class AchievementManager {
 		}
 		$this->logger->debug( "User $user satisfied the condition of achievement $key" );
 
-		$this->awardInternal( $key, $user, null, $timestamp );
+		$this->awardInternal( $key, $user, null, $timestamp, $notify );
 	}
 
 	/**
@@ -174,7 +181,8 @@ class AchievementManager {
 		string $key,
 		User $user,
 		?int $index = null,
-		?string $timestamp = null
+		?string $timestamp = null,
+		bool $notify = true
 	): void {
 		$logEntry = new ManualLogEntry( Constants::LOG_TYPE, $key );
 		$logEntry->setPerformer( $user );
@@ -198,7 +206,7 @@ class AchievementManager {
 		if ( $index !== null ) {
 			$suffixedKey .= "-$index";
 		}
-		if ( ExtensionRegistry::getInstance()->isLoaded( 'Echo' ) ) {
+		if ( $notify && ExtensionRegistry::getInstance()->isLoaded( 'Echo' ) ) {
 			Event::create( [
 				'type' => Constants::EVENT_KEY_EARN,
 				'agent' => $user,

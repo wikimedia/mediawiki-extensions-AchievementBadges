@@ -68,9 +68,6 @@ class AchievementRegister implements
 		$this->dateLookup = new AchievementDateLookup( $dbProvider );
 	}
 
-	/** How long a user must not have edited to get the come-back achievement: six months */
-	private const COME_BACK_AWAY_SECONDS = 183 * 86400;
-
 	private const WEEKDAYS = [
 		Constants::ACHV_KEY_CONTRIBS_SUNDAY,
 		Constants::ACHV_KEY_CONTRIBS_MONDAY,
@@ -523,7 +520,7 @@ class AchievementRegister implements
 		if ( $lastEdit === false ) {
 			return;
 		}
-		$awaySince = ConvertibleTimestamp::time() - self::COME_BACK_AWAY_SECONDS;
+		$awaySince = ConvertibleTimestamp::time() - Constants::COME_BACK_AWAY_SECONDS;
 		if ( (int)ConvertibleTimestamp::convert( TS_UNIX, $lastEdit ) > $awaySince ) {
 			return;
 		}

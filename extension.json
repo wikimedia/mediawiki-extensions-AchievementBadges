@@ -10,6 +10,7 @@
 		"MediaWiki": ">= 1.41.0"
 	},
 	"AutoloadClasses": {
+		"MediaWiki\\Extension\\AchievementBadges\\Maintenance\\BackfillAchievements": "maintenance/backfillAchievements.php",
 		"MediaWiki\\Extension\\AchievementBadges\\Maintenance\\FixAchievementTimestamps": "maintenance/fixAchievementTimestamps.php"
 	},
 	"AutoloadNamespaces": {
