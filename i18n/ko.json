@@ -11,7 +11,7 @@
 	"achievementbadges-desc": "[[Special:Achievements|도전과제]]를 제공합니다",
 	"special-achievements": "도전과제 목록",
 	"special-achievements-other-user": "$1님의 도전과제 목록",
-	"achievements-summary": "모든 도전과제 목록입니다.\n* [[Special:Preferences#mw-prefsection-betafeatures|활성화]]한 경우에만 도전과제를 이용할 수 있습니다.\n* 도전과제는 예고 없이 삭제될 수 있습니다.\n* 베타 기간 중에 달성한 도전과제가 초기화될 수 있습니다.\n이 기능은 아직 베타단계입니다.",
+	"achievements-summary": "모든 도전과제 목록입니다.\n* [[Special:Preferences#mw-prefsection-betafeatures|활성화]]한 경우에만 도전과제를 이용할 수 있습니다.",
 	"achievementbadges-anon-text": "도전과제를 확인하려면 로그인하세요.",
 	"achievementbadges-disabled": "도전과제 배지 베타 기능이 {{GENDER:$1|비활성화되어}} 있습니다.",
 	"achievementbadges-target-not-disabled-ab": "$1 님은 도전과제 배지 베타 기능을 활성화하지 않았습니다.",

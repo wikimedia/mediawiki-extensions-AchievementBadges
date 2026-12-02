@@ -5,7 +5,7 @@
 	"achievementbadges-desc": "Provide an [[Special:Achievements|achievement]] system",
 	"special-achievements": "All achievements",
 	"special-achievements-other-user": "$1's Achievements",
-	"achievements-summary": "This is a list of achievements.\n* You can use if [[Special:Preferences#mw-prefsection-betafeatures|enable]] it.\n* Achievements can be deleted without notice.\n* Achievement(s) earned during the beta period can be initialized\nThis feature is still in beta.",
+	"achievements-summary": "This is a list of achievements.\n* You can use if [[Special:Preferences#mw-prefsection-betafeatures|enable]] it.",
 	"achievementbadges-anon-text": "Please log in to view achievements.",
 	"achievementbadges-disabled": "Achievement Badges beta feature is disabled for {{GENDER:$1|you}}.",
 	"achievementbadges-target-not-disabled-ab": "$a {{GENDER:$1|did}} not enable the Achievement Badges beta feature.",
