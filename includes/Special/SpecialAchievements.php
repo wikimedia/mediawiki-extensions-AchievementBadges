@@ -160,7 +160,9 @@ class SpecialAchievements extends SpecialPage {
 				'achievement',
 				$isEarned ? 'earned' : 'not-earning',
 			] ),
-			'text-icon' => $icon,
+			// Keep the badge a surprise until it is earned
+			'text-icon' => $isEarned ? $icon : Achievement::getAchievementIcon( $this->getLanguage(),
+				'extensions/AchievementBadges/images/achievement-icon-hidden.svg' ),
 			'text-name' => $this->msg( "achievementbadges-achievement-name-$key", $user->getName() )->text(),
 		];
 		if ( $isEarned ) {

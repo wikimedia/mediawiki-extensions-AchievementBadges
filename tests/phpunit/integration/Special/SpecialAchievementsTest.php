@@ -156,6 +156,10 @@ class SpecialAchievementsTest extends SpecialPageTestBase {
 		[ $html, ] = $this->executeSpecialPage( '', null, 'qqx', $user );
 		$this->assertStringContainsString( 'achievementbadges-achievement-hint-long-user-page', $html,
 			'A user can see a hint for not earning achievement' );
+		$this->assertStringNotContainsString( 'achievement-icon-long-user-page', $html,
+			'The badge of a not earned achievement should be hidden' );
+		$this->assertStringContainsString( 'achievement-icon-hidden', $html,
+			'A question mark should be shown instead' );
 	}
 
 	public function testStatsAchievement() {
