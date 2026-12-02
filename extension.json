@@ -9,6 +9,9 @@
 	"requires": {
 		"MediaWiki": ">= 1.41.0"
 	},
+	"AutoloadClasses": {
+		"MediaWiki\\Extension\\AchievementBadges\\Maintenance\\FixAchievementTimestamps": "maintenance/fixAchievementTimestamps.php"
+	},
 	"AutoloadNamespaces": {
 		"MediaWiki\\Extension\\AchievementBadges\\": "includes/"
 	},

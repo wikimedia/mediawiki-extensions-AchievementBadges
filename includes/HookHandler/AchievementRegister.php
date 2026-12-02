@@ -8,6 +8,7 @@ use DateTimeImmutable;
 use DeferredUpdates;
 use ExtensionRegistry;
 use File;
+use MediaWiki\Extension\AchievementBadges\AchievementDateLookup;
 use MediaWiki\Extension\AchievementBadges\AchievementManager;
 use MediaWiki\Extension\AchievementBadges\Constants;
 use MediaWiki\Logger\LoggerFactory;
@@ -46,6 +47,7 @@ class AchievementRegister implements
 	private UserEditTracker $userEditTracker;
 	private UserFactory $userFactory;
 	private UserOptionsLookup $userOptionsLookup;
+	private AchievementDateLookup $dateLookup;
 
 	public function __construct(
 		Config $config,
@@ -63,6 +65,7 @@ class AchievementRegister implements
 		$this->userEditTracker = $userEditTracker;
 		$this->userFactory = $userFactory;
 		$this->userOptionsLookup = $userOptionsLookup;
+		$this->dateLookup = new AchievementDateLookup( $dbProvider );
 	}
 
 	/** How long a user must not have edited to get the come-back achievement: six months */
@@ -217,7 +220,12 @@ class AchievementRegister implements
 		if ( !isset( $registry[Constants::ACHV_KEY_SIGN_UP] ) ) {
 			return;
 		}
-		$this->achievementManager->award( Constants::ACHV_KEY_SIGN_UP, $user );
+		// An account older than the achievement gets it here, dated at its registration
+		$this->achievementManager->award(
+			Constants::ACHV_KEY_SIGN_UP,
+			$user,
+			$user->getRegistration() ?: null
+		);
 	}
 
 	/**
@@ -379,7 +387,10 @@ class AchievementRegister implements
 			Constants::ACHV_KEY_ANNIVERSARY,
 			$user,
 			$years,
-			static fn ( int $threshold ) => $registered->modify( "+$threshold years" )->format( 'U' )
+			static fn ( int $threshold ) => AchievementDateLookup::getAnniversaryTimestamp(
+				$registration,
+				$threshold
+			)
 		);
 	}
 
@@ -389,10 +400,12 @@ class AchievementRegister implements
 	public function onUserEditCountUpdate( $infos ): void {
 		foreach ( $infos as $info ) {
 			$user = $this->userFactory->newFromUserIdentity( $info->getUser() );
+			$actorId = $user->getActorId();
 			$this->achievementManager->awardForStats(
 				Constants::ACHV_KEY_EDIT_PAGE,
 				$user,
-				$user->getEditCount()
+				$user->getEditCount(),
+				fn ( int $threshold ) => $this->dateLookup->getNthEditTimestamp( $actorId, $threshold )
 			);
 		}
 	}
@@ -468,10 +481,12 @@ class AchievementRegister implements
 				->limit( 1000 )
 				->caller( __METHOD__ )
 				->fetchRowCount();
+			$actorId = $user->getActorId();
 			$this->achievementManager->awardForStats(
 				Constants::ACHV_KEY_CREATE_PAGE,
 				$user,
-				$newPages
+				$newPages,
+				fn ( int $threshold ) => $this->dateLookup->getNthCreatedPageTimestamp( $actorId, $threshold )
 			);
 			$this->achievementManager->awardForStats(
 				Constants::ACHV_KEY_EDIT_SIZE,

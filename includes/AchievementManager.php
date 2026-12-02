@@ -46,9 +46,11 @@ class AchievementManager {
 	 *
 	 * @param string $key Key of an achievement with the type 'instant'
 	 * @param UserIdentity $user The user who earned the achievement
+	 * @param string|null $timestamp When the user earned it, if not now. Any format
+	 *  ConvertibleTimestamp accepts.
 	 * @throws InvalidArgumentException If the achievement is not an instant achievement
 	 */
-	public function award( string $key, UserIdentity $user ): void {
+	public function award( string $key, UserIdentity $user, ?string $timestamp = null ): void {
 		$user = $this->userFactory->newFromUserIdentity( $user );
 		if ( !$this->canEarn( $user ) ) {
 			return;
@@ -69,7 +71,7 @@ class AchievementManager {
 		}
 		$this->logger->debug( "User $user satisfied the condition of achievement $key" );
 
-		$this->awardInternal( $key, $user );
+		$this->awardInternal( $key, $user, null, $timestamp );
 	}
 
 	/**
@@ -82,7 +84,8 @@ class AchievementManager {
 	 *  reached, as a timestamp in any format ConvertibleTimestamp accepts. The achievement
 	 *  is recorded at that time instead of now. Useful when the value grows with time, so
 	 *  that levels found late are not all recorded at the same moment.
-	 *  Signature: function ( int $threshold ): string
+	 *  It may return null to record the level now.
+	 *  Signature: function ( int $threshold ): ?string
 	 * @throws InvalidArgumentException If the achievement is not a stats achievement
 	 */
 	public function awardForStats(
