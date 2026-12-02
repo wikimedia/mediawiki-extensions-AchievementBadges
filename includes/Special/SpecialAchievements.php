@@ -63,6 +63,9 @@ class SpecialAchievements extends SpecialPage {
 		$betaConfigEnabled = $config->get( Constants::CONFIG_KEY_ENABLE_BETA_FEATURE );
 		$targetEnabledBeta = $betaConfigEnabled && BetaFeatures::isFeatureEnabled( $target,
 			Constants::PREF_KEY_ACHIEVEMENT_ENABLE );
+		if ( $betaConfigEnabled ) {
+			$out->addWikiMsg( 'achievementbadges-beta-notice' );
+		}
 		if ( $target->equals( $viewer ) && $betaConfigEnabled ) {
 			// An anonymous user can't enable beta features
 			$this->requireLogin( 'achievementbadges-anon-text' );

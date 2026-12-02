@@ -208,4 +208,35 @@ class SpecialAchievementsTest extends SpecialPageTestBase {
 		$this->assertStringContainsString( '(achievementbadges-earned-percentage: 0)', $html,
 			'A level nobody earned shows 0%' );
 	}
+
+	public static function provideBetaNotice() {
+		return [
+			'The beta notice is shown during the beta period' => [ true, true ],
+			'The beta notice is not shown without the beta period' => [ false, false ],
+		];
+	}
+
+	/**
+	 * @dataProvider provideBetaNotice
+	 * @param bool $isBetaEnabled
+	 * @param bool $expected
+	 */
+	public function testBetaNotice( $isBetaEnabled, $expected ) {
+		$this->overrideConfigValues( [
+			Constants::CONFIG_KEY_ACHIEVEMENTS => [],
+			Constants::CONFIG_KEY_ENABLE_BETA_FEATURE => $isBetaEnabled,
+		] );
+		$viewer = $this->getTestUser()->getUser();
+		$this->getServiceContainer()->getUserOptionsManager()
+			->setOption( $viewer, Constants::PREF_KEY_ACHIEVEMENT_ENABLE, '1' );
+		$viewer->saveSettings();
+
+		[ $html, ] = $this->executeSpecialPage( '', null, 'qqx', $viewer );
+		$this->assertStringContainsString( '(achievements-summary)', $html );
+		if ( $expected ) {
+			$this->assertStringContainsString( '(achievementbadges-beta-notice)', $html );
+		} else {
+			$this->assertStringNotContainsString( '(achievementbadges-beta-notice)', $html );
+		}
+	}
 }
