@@ -91,7 +91,13 @@
 	},
 	"ResourceModules": {
 		"ext.achievementbadges.special.achievements.styles": {
+			"class": "MediaWiki\\ResourceLoader\\CodexModule",
+			"codexStyleOnly": true,
+			"codexComponents": [ "CdxButton" ],
 			"styles": [ "styles/spacial-achievements.less" ]
+		},
+		"ext.achievementbadges.special.achievements": {
+			"packageFiles": [ "ext.achievementbadges.special.achievements.js" ]
 		},
 		"ext.achievementbadges.special.shareachievement": {
 			"packageFiles": [ "ext.achievementbadges.special.shareachievement.js" ],

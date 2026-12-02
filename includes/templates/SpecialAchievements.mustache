@@ -1,10 +1,35 @@
+{{#data-views}}
+<div class="achievement-views" role="group" aria-label="{{text-label}}">
+  <span class="achievement-views-label" aria-hidden="true">{{text-label}}</span>
+  {{#data-links}}<a href="{{text-url}}"
+    class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled{{#bool-current}} cdx-button--action-progressive cdx-button--weight-primary{{/bool-current}}"
+    {{#bool-current}} aria-current="page"{{/bool-current}}>{{text-text}}</a>{{/data-links}}
+</div>
+{{/data-views}}
 {{#has-earned-achievements}}
 <ul class="achievement-list">
 {{#data-earned-achievements}}{{>Achievement}}{{/data-earned-achievements}}
 </ul>
 {{/has-earned-achievements}}
+{{#data-timeline}}
+<div class="achievement-timeline">
+  <div class="achievement-timeline-line">
+  {{#data-years}}
+    <h2 id="{{text-id}}" class="achievement-timeline-year">{{text-year}} <span class="achievement-timeline-year-count">{{text-count}}</span></h2>
+    {{#data-entries}}
+    <time class="achievement-timeline-date" datetime="{{text-datetime}}" title="{{text-tooltip}}">{{text-date}}</time>
+    <ul class="achievement-list">{{#data-achievement}}{{>Achievement}}{{/data-achievement}}</ul>
+    {{/data-entries}}
+  {{/data-years}}
+  </div>
+  <nav class="achievement-timeline-years" aria-label="{{text-years-label}}">
+    {{#data-years}}<a href="#{{text-id}}">{{text-number}}</a>{{/data-years}}
+    {{#data-not-earning-link}}<a href="#{{text-id}}" title="{{text-title}}" aria-label="{{text-title}}">?</a>{{/data-not-earning-link}}
+  </nav>
+</div>
+{{/data-timeline}}
 {{#has-not-earning-achievements}}
-{{#has-earned-achievements}}<h2>{{{msg-header-not-earning-achievements}}}</h2>{{/has-earned-achievements}}
+{{#has-header-not-earning-achievements}}<h2 id="{{text-not-earning-id}}">{{{msg-header-not-earning-achievements}}}</h2>{{/has-header-not-earning-achievements}}
 <ul class="achievement-list">
 {{#data-not-earning-achievements}}{{>Achievement}}{{/data-not-earning-achievements}}
 </ul>

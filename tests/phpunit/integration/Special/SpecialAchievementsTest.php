@@ -7,10 +7,12 @@ use MediaWiki\Extension\AchievementBadges\Constants;
 use MediaWiki\Extension\AchievementBadges\Hooks\HookRunner;
 use MediaWiki\Extension\AchievementBadges\Special\SpecialAchievements;
 use MediaWiki\MainConfigNames;
+use MediaWiki\Request\FauxRequest;
 use MWException;
 use SpecialPageTestBase;
 use User;
 use UserNotLoggedIn;
+use Wikimedia\Timestamp\ConvertibleTimestamp;
 
 /**
  * @group AchievementBadges
@@ -238,5 +240,42 @@ class SpecialAchievementsTest extends SpecialPageTestBase {
 		} else {
 			$this->assertStringNotContainsString( '(achievementbadges-beta-notice)', $html );
 		}
+	}
+
+	public function testTimeline() {
+		$key = 'special-test';
+		$this->overrideConfigValues( [
+			Constants::CONFIG_KEY_ENABLE_BETA_FEATURE => false,
+			Constants::CONFIG_KEY_ACHIEVEMENTS => [
+				$key => [ 'type' => 'stats', 'thresholds' => [ 1, 10, 100 ] ],
+			],
+		] );
+		$user = $this->getTestUser()->getUser();
+		ConvertibleTimestamp::setFakeTime( '20240601000000' );
+		Achievement::sendStats( [ 'key' => $key, 'user' => $user, 'stats' => 1 ] );
+		ConvertibleTimestamp::setFakeTime( '20250601000000' );
+		Achievement::sendStats( [ 'key' => $key, 'user' => $user, 'stats' => 10 ] );
+		ConvertibleTimestamp::setFakeTime( false );
+
+		[ $html, ] = $this->executeSpecialPage( '', new FauxRequest( [ 'view' => 'type' ] ), 'qqx', $user );
+		$this->assertStringContainsString( '(achievementbadges-view-timeline)', $html,
+			'The list by type links to the timeline' );
+		$this->assertStringNotContainsString( 'achievement-timeline-line', $html );
+
+		[ $html, ] = $this->executeSpecialPage( '', null, 'qqx', $user );
+		$this->assertStringContainsString( 'achievement-timeline-line', $html, 'The timeline is the default' );
+		$year2025 = strpos( $html, '(achievementbadges-timeline-year: 2025)' );
+		$year2024 = strpos( $html, '(achievementbadges-timeline-year: 2024)' );
+		$this->assertNotFalse( $year2025 );
+		$this->assertNotFalse( $year2024 );
+		$this->assertLessThan( $year2024, $year2025, 'Newer years come first' );
+		$this->assertLessThan(
+			strpos( $html, 'achievementbadges-achievement-description-special-test-0' ),
+			strpos( $html, 'achievementbadges-achievement-description-special-test-1' ),
+			'Newer achievements come first'
+		);
+		$this->assertStringContainsString( 'href="#achievements-not-earning"', $html,
+			'The year list links to the achievements not earned yet' );
+		$this->assertStringContainsString( 'id="achievements-not-earning"', $html );
 	}
 }

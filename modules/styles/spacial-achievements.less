@@ -1,3 +1,5 @@
+@import 'mediawiki.skin.variables.less';
+
 .achievement-list {
 	list-style-type: none;
 	padding-left: 0;
@@ -33,5 +35,114 @@
 
 	.achievement.not-earning {
 		opacity: 40%;
+	}
+}
+
+.achievement-views {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5em;
+	margin: 0.5em 0 1em;
+}
+
+// One long line with the earned achievements on it, newest first
+.achievement-timeline {
+	display: grid;
+	grid-template-columns: minmax( 0, 1fr ) auto;
+	align-items: start;
+	gap: 0.75em;
+	margin-bottom: 1.5em;
+
+	.achievement-timeline-line {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		padding: 0.5em 0 1.5em;
+
+		&::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			bottom: 0;
+			left: 50%;
+			width: 2px;
+			margin-left: -1px;
+			background-color: @border-color-subtle;
+		}
+
+		> * {
+			position: relative;
+		}
+	}
+
+	.achievement-timeline-year {
+		margin: 1em 0 0.75em;
+		border: 0;
+		border-radius: @border-radius-pill;
+		padding: 0.15em 1em;
+		// The text colour of links, which is darker than the button colour in some skins
+		background-color: @color-progressive;
+		color: @color-inverted-fixed;
+		font-family: inherit;
+		font-size: 1.25em;
+		font-weight: bold;
+		line-height: 1.6;
+		scroll-margin-top: 4em;
+	}
+
+	.achievement-timeline-year-count {
+		margin-left: 0.25em;
+		font-size: 0.65em;
+		font-weight: normal;
+	}
+
+	.achievement-timeline-date {
+		margin: 1.25em 0 0.5em;
+		border-radius: @border-radius-base;
+		padding: 0.1em 0.75em;
+		background-color: @background-color-progressive-subtle;
+		color: @color-progressive;
+		font-size: 0.85em;
+		font-weight: bold;
+	}
+
+	.achievement-list {
+		display: block;
+		width: 100%;
+		max-width: 22em;
+		margin: 0;
+
+		.achievement {
+			margin: 0;
+		}
+	}
+
+	.achievement-timeline-years {
+		position: sticky;
+		top: 4em;
+		display: flex;
+		flex-direction: column;
+		gap: 0.25em;
+		border-radius: 0.75em;
+		padding: 0.5em 0.375em;
+		background-color: @background-color-interactive-subtle;
+
+		a {
+			border-radius: 0.5em;
+			padding: 0.5em 0.625em;
+			color: @color-base;
+			font-weight: bold;
+			font-variant-numeric: tabular-nums;
+			text-align: center;
+			text-decoration: none;
+
+			&[ aria-current ] {
+				background-color: @background-color-base;
+				color: @color-progressive;
+				box-shadow: @box-shadow-small;
+			}
+		}
 	}
 }

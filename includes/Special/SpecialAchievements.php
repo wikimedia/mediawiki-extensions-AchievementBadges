@@ -11,6 +11,7 @@ use MediaWiki\Extension\BetaFeatures\BetaFeatures;
 use MediaWiki\Html\TemplateParser;
 use MediaWiki\Logger\LoggerFactory;
 use MediaWiki\User\UserFactory;
+use MWTimestamp;
 use Psr\Log\LoggerInterface;
 use SpecialPage;
 use User;
@@ -25,6 +26,9 @@ use Wikimedia\Rdbms\IConnectionProvider;
 class SpecialAchievements extends SpecialPage {
 
 	public const PAGE_NAME = 'Achievements';
+
+	private const VIEW_TYPE = 'type';
+	private const NOT_EARNING_ID = 'achievements-not-earning';
 
 	private AchievementStatistics $statistics;
 	private HookRunner $hookRunner;
@@ -129,14 +133,111 @@ class SpecialAchievements extends SpecialPage {
 			}
 		}
 
-		$out->addHTML( $this->templateParser->processTemplate( 'SpecialAchievements', [
+		$headerNotEarning = $this->msg( 'special-achievements-header-not-earning-achievements', $target->getName() );
+		$data = [
 			'has-earned-achievements' => (bool)$dataEarnedAchvs,
 			'data-earned-achievements' => $dataEarnedAchvs,
 			'has-not-earning-achievements' => (bool)$dataNotEarningAchvs,
 			'data-not-earning-achievements' => $dataNotEarningAchvs,
-			'msg-header-not-earning-achievements' => $this->msg(
-				'special-achievements-header-not-earning-achievements', $target->getName() ),
-		] ) );
+			'has-header-not-earning-achievements' => (bool)$dataEarnedAchvs,
+			'text-not-earning-id' => self::NOT_EARNING_ID,
+			'msg-header-not-earning-achievements' => $headerNotEarning,
+		];
+		if ( $dataEarnedAchvs ) {
+			$isTimeline = $this->getRequest()->getVal( 'view' ) !== self::VIEW_TYPE;
+			$data['data-views'] = $this->getViewSwitchData( $subPage, $isTimeline );
+			if ( $isTimeline ) {
+				$out->addModules( 'ext.achievementbadges.special.achievements' );
+				$data['has-earned-achievements'] = false;
+				$data['data-timeline'] = $this->getTimelineData( $dataEarnedAchvs );
+				if ( $dataNotEarningAchvs ) {
+					$data['data-timeline']['data-not-earning-link'] = [
+						'text-id' => self::NOT_EARNING_ID,
+						'text-title' => $headerNotEarning->text(),
+					];
+				}
+			}
+		}
+
+		$out->addHTML( $this->templateParser->processTemplate( 'SpecialAchievements', $data ) );
+	}
+
+	/**
+	 * Links to switch between the timeline and the list by type
+	 *
+	 * @param string|null $subPage
+	 * @param bool $isTimeline
+	 * @return array
+	 */
+	private function getViewSwitchData( ?string $subPage, bool $isTimeline ): array {
+		$title = $this->getPageTitle( $subPage ?: false );
+		return [
+			'text-label' => $this->msg( 'achievementbadges-view' )->text(),
+			'data-links' => [
+				[
+					'text-url' => $title->getLocalURL(),
+					'text-text' => $this->msg( 'achievementbadges-view-timeline' )->text(),
+					'bool-current' => $isTimeline,
+				],
+				[
+					'text-url' => $title->getLocalURL( [ 'view' => self::VIEW_TYPE ] ),
+					'text-text' => $this->msg( 'achievementbadges-view-type' )->text(),
+					'bool-current' => !$isTimeline,
+				],
+			],
+		];
+	}
+
+	/**
+	 * Group earned achievements by year, newest first
+	 *
+	 * @param array[] $dataEarnedAchvs
+	 * @return array
+	 */
+	private function getTimelineData( array $dataEarnedAchvs ): array {
+		$viewer = $this->getUser();
+		$lang = $this->getLanguage();
+		$dateFormat = $lang->getDateFormatString( 'pretty', $viewer->getDatePreference() ?: 'default' );
+
+		// usort() is stable, so achievements earned at the same time keep the order by type
+		usort( $dataEarnedAchvs, static function ( $a, $b ) {
+			return strcmp( $b['raw-timestamp'], $a['raw-timestamp'] );
+		} );
+
+		$years = [];
+		foreach ( $dataEarnedAchvs as $achv ) {
+			$timestamp = MWTimestamp::getInstance( $achv['raw-timestamp'] );
+			$timestamp->offsetForUser( $viewer );
+			$year = $timestamp->format( 'Y' );
+			[ , $tooltip ] = Achievement::getHumanTimes( $lang, $viewer, $achv['raw-timestamp'] );
+			// The date is shown on the line instead
+			unset( $achv['data-time'] );
+
+			$years[$year] ??= [
+				'text-id' => "achievements-$year",
+				'text-number' => $lang->formatNumNoSeparators( $year ),
+				'data-entries' => [],
+			];
+			$years[$year]['data-entries'][] = [
+				'text-datetime' => wfTimestamp( TS_ISO_8601, $achv['raw-timestamp'] ),
+				'text-date' => $lang->sprintfDate( $dateFormat, $timestamp->getTimestamp( TS_MW ) ),
+				'text-tooltip' => $tooltip,
+				'data-achievement' => $achv,
+			];
+		}
+
+		foreach ( $years as $year => &$data ) {
+			$data['text-year'] = $this->msg( 'achievementbadges-timeline-year' )
+				->params( $lang->formatNumNoSeparators( $year ) )->text();
+			$data['text-count'] = $this->msg( 'achievementbadges-timeline-year-count' )
+				->numParams( count( $data['data-entries'] ) )->text();
+		}
+		unset( $data );
+
+		return [
+			'text-years-label' => $this->msg( 'achievementbadges-timeline-years' )->text(),
+			'data-years' => array_values( $years ),
+		];
 	}
 
 	private function getObtainerFromSubPage( ?string $subPage ): ?User {
@@ -169,6 +270,7 @@ class SpecialAchievements extends SpecialPage {
 			'text-name' => $this->msg( "achievementbadges-achievement-name-$key", $user->getName() )->text(),
 		];
 		if ( $isEarned ) {
+			$data['raw-timestamp'] = $timestamp;
 			$data['html-description'] = $this->msg( "achievementbadges-achievement-description-$key", $user->getName() )
 				->parse();
 			[ $timePeriod, $timestamp ] = Achievement::getHumanTimes( $this->getLanguage(), $user, $timestamp );
