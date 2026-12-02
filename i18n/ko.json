@@ -27,7 +27,7 @@
 	"special-shareachievement-message": "축하합니다! 도전과제를 달성했습니다",
 	"special-shareachievement-message-other": "$1 님이 도전과제를 달성했습니다!",
 	"special-shareachievement-title": "$2 도전과제 {{GENDER:$1|달성}}!",
-	"special-shareachievement-external-description": "$1 님이 {{SITENAME}}에서 지금 막 $2 도전과제를 달성했습니다!",
+	"special-shareachievement-external-description": "$1 님이 {{SITENAME}}에서 $2 도전과제를 달성했습니다.",
 	"special-shareachievement-header-share": "공유하기",
 	"special-shareachievement-item-facebook": "페이스북",
 	"special-shareachievement-item-share": "공유",

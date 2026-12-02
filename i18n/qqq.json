@@ -29,7 +29,7 @@
 	"special-shareachievement-message": "Message displayed to whom earn the achievement in [[Special:ShareAchievement]].",
 	"special-shareachievement-message-other": "Message displayed when it is not the viewer who earned the achievement in [[Special:ShareAchievement]].\n\nParameters:\n* $1 - the name of the user who earn the achievement",
 	"special-shareachievement-title": "This message is shown in [[Special:ShareAchievement]] as a title.\n* $1 - user's name\n* $2 - the name of the obtained achievement",
-	"special-shareachievement-external-description": "This is used as a Open Graph description.",
+	"special-shareachievement-external-description": "This is used as an Open Graph description.\n* $1 - user's name\n* $2 - the name of the obtained achievement",
 	"special-shareachievement-header-share": "This is a label is used as a header in [[Special:ShareAchievement]].\n\nParameters:\n* $1 - the name of the user who earn the achievement\n\n{{identical|Share}}",
 	"special-shareachievement-item-facebook": "This is a label for a link for sharing.\n{{identical|Facebook}}",
 	"special-shareachievement-item-share": "This is a label for a link that opens the share sheet of the browser.\n{{Identical|Share}}",

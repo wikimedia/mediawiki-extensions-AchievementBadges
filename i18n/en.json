@@ -21,7 +21,7 @@
 	"special-shareachievement-message": "Congratulation! You achieved",
 	"special-shareachievement-message-other": "$1 achieved",
 	"special-shareachievement-title": "{{GENDER:$1|Earned}} achievement $2!",
-	"special-shareachievement-external-description": "$1 just {{GENDER:$1|earned}} the achievement $2 at {{SITENAME}}!",
+	"special-shareachievement-external-description": "$1 {{GENDER:$1|earned}} the achievement $2 at {{SITENAME}}.",
 	"special-shareachievement-header-share": "Share",
 	"special-shareachievement-item-facebook": "Facebook",
 	"special-shareachievement-item-share": "Share",
