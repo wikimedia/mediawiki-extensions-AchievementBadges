@@ -49,12 +49,19 @@ class BackfillAchievements extends Maintenance {
 
 		$dryRun = $this->hasOption( 'dry-run' );
 		$manager = $this->getServiceContainer()->getService( 'AchievementBadgesAchievementManager' );
+		$userNameUtils = $this->getServiceContainer()->getUserNameUtils();
 		$total = 0;
 		foreach ( $found as $key => $users ) {
 			$earned = $this->getEarnedActors( $key );
 			$count = 0;
 			foreach ( $users as [ $userId, $userName, $timestamp ] ) {
 				if ( isset( $earned[$userName] ) ) {
+					continue;
+				}
+				// Old accounts can have names that are no longer valid, such as ones with a
+				// namespace prefix. Logging for them fails, so leave them out.
+				if ( !$userNameUtils->isValid( $userName ) ) {
+					$this->output( "$userName $key: skipped, invalid user name\n" );
 					continue;
 				}
 				$user = new UserIdentityValue( $userId, $userName );

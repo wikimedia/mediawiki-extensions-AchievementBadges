@@ -86,4 +86,51 @@ class BackfillAchievementsTest extends MaintenanceBaseTestCase {
 		$this->assertSame( [], $this->getEarned( $user ) );
 		$this->expectOutputRegex( '/2 achievements would be given/' );
 	}
+
+	public function testSkipsInvalidUserName() {
+		$this->overrideConfigValue( Constants::CONFIG_KEY_ACHIEVEMENTS, [
+			Constants::ACHV_KEY_MOVE_PAGE => [ 'type' => 'instant' ],
+		] );
+		// An old account whose name has a namespace prefix
+		$dbw = $this->getDb();
+		$dbw->newInsertQueryBuilder()
+			->insertInto( 'user' )
+			->row( [
+				'user_name' => 'User:Backfill invalid',
+				'user_password' => '',
+				'user_newpassword' => '',
+				'user_email' => '',
+				'user_touched' => $dbw->timestamp(),
+				'user_token' => '',
+			] )
+			->caller( __METHOD__ )
+			->execute();
+		$userId = $dbw->insertId();
+		$dbw->newInsertQueryBuilder()
+			->insertInto( 'actor' )
+			->row( [ 'actor_user' => $userId, 'actor_name' => 'User:Backfill invalid' ] )
+			->caller( __METHOD__ )
+			->execute();
+		$actorId = $dbw->insertId();
+		$dbw->newInsertQueryBuilder()
+			->insertInto( 'logging' )
+			->row( [
+				'log_type' => 'move',
+				'log_action' => 'move',
+				'log_timestamp' => $dbw->timestamp( '20200101000000' ),
+				'log_actor' => $actorId,
+				'log_namespace' => NS_MAIN,
+				'log_title' => 'Backfill_invalid',
+				'log_comment_id' => $this->getServiceContainer()->getCommentStore()
+					->createComment( $dbw, '' )->id,
+				'log_params' => '',
+			] )
+			->caller( __METHOD__ )
+			->execute();
+
+		$this->maintenance->execute();
+		$this->expectOutputRegex(
+			'/User:Backfill invalid move-page: skipped, invalid user name.*Gave 0 achievements/s'
+		);
+	}
 }
