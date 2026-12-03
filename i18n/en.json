@@ -190,5 +190,14 @@
 	"achievementbadges-achievement-description-move-page": "{{GENDER:$1|You}} moved a page.",
 	"achievementbadges-achievement-name-enable-gadget": "Tinkerer",
 	"achievementbadges-achievement-hint-enable-gadget": "{{GENDER:$1|Make}} the wiki a little more {{GENDER:$1|your}} own.",
-	"achievementbadges-achievement-description-enable-gadget": "{{GENDER:$1|You}} turned on a gadget."
+	"achievementbadges-achievement-description-enable-gadget": "{{GENDER:$1|You}} turned on a gadget.",
+	"achievementbadges-achievement-name-collaborated-page-0": "Written Together",
+	"achievementbadges-achievement-hint-collaborated-page-0": "A page grows better with many hands.",
+	"achievementbadges-achievement-description-collaborated-page-0": "Another user edited a page {{GENDER:$1|you}} created.",
+	"achievementbadges-achievement-name-collaborated-page-1": "Patches",
+	"achievementbadges-achievement-hint-collaborated-page-1": "Leave room for others to add to.",
+	"achievementbadges-achievement-description-collaborated-page-1": "Five other users edited one page {{GENDER:$1|you}} created.",
+	"achievementbadges-achievement-name-collaborated-page-2": "Patchwork",
+	"achievementbadges-achievement-hint-collaborated-page-2": "Some pages end up belonging to everyone.",
+	"achievementbadges-achievement-description-collaborated-page-2": "20 other users edited one page {{GENDER:$1|you}} created."
 }

@@ -84,6 +84,7 @@ class AchievementDateTest extends MediaWikiIntegrationTestCase {
 		$handler = new AchievementRegister(
 			$services->getMainConfig(),
 			$services->getService( 'AchievementBadgesAchievementManager' ),
+			$services->getService( 'AchievementBadgesCollaboratorLookup' ),
 			$services->getConnectionProvider(),
 			$services->getRevisionStore(),
 			$services->getUserEditTracker(),

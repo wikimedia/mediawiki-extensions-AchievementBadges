@@ -195,5 +195,14 @@
 	"achievementbadges-achievement-description-move-page": "문서를 {{GENDER:$1|옮겼습니다}}.",
 	"achievementbadges-achievement-name-enable-gadget": "손재주",
 	"achievementbadges-achievement-hint-enable-gadget": "위키를 내 손에 맞게 {{GENDER:$1|고쳐}} 보세요.",
-	"achievementbadges-achievement-description-enable-gadget": "소도구를 {{GENDER:$1|켰습니다}}."
+	"achievementbadges-achievement-description-enable-gadget": "소도구를 {{GENDER:$1|켰습니다}}.",
+	"achievementbadges-achievement-name-collaborated-page-0": "함께 쓴 문서",
+	"achievementbadges-achievement-hint-collaborated-page-0": "문서는 여럿이 쓸 때 더 잘 자랍니다.",
+	"achievementbadges-achievement-description-collaborated-page-0": "직접 {{GENDER:$1|만든}} 문서를 다른 사용자가 편집했습니다.",
+	"achievementbadges-achievement-name-collaborated-page-1": "덧댄 조각",
+	"achievementbadges-achievement-hint-collaborated-page-1": "다른 사람이 덧붙일 자리를 남겨 두세요.",
+	"achievementbadges-achievement-description-collaborated-page-1": "직접 {{GENDER:$1|만든}} 문서 하나를 다른 사용자 5명이 편집했습니다.",
+	"achievementbadges-achievement-name-collaborated-page-2": "조각보",
+	"achievementbadges-achievement-hint-collaborated-page-2": "어떤 문서는 모두의 문서가 됩니다.",
+	"achievementbadges-achievement-description-collaborated-page-2": "직접 {{GENDER:$1|만든}} 문서 하나를 다른 사용자 20명이 편집했습니다."
 }

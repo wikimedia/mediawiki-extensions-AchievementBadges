@@ -26,6 +26,17 @@ return [
 			$services->getMainWANObjectCache()
 		);
 	},
+	'AchievementBadgesCollaboratorLookup' => static function (
+		MediaWikiServices $services
+	): CollaboratorLookup {
+		return new CollaboratorLookup(
+			$services->getConnectionProvider(),
+			$services->getNamespaceInfo(),
+			$services->getGroupPermissionsLookup(),
+			$services->getTempUserConfig(),
+			$services->getChangeTagsStore()
+		);
+	},
 	'AchievementBadgesHookRunner' => static function ( MediaWikiServices $services ): HookRunner {
 		return new HookRunner( $services->getHookContainer() );
 	},

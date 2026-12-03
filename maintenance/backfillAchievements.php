@@ -5,6 +5,7 @@ namespace MediaWiki\Extension\AchievementBadges\Maintenance;
 use DateTimeImmutable;
 use Maintenance;
 use MediaWiki\Extension\AchievementBadges\AchievementDateLookup;
+use MediaWiki\Extension\AchievementBadges\CollaboratorLookup;
 use MediaWiki\Extension\AchievementBadges\Constants;
 use MediaWiki\Logging\LogPage;
 use MediaWiki\Revision\RevisionRecord;
@@ -38,6 +39,8 @@ require_once "$IP/maintenance/Maintenance.php";
  * - upload-file: the first upload in the upload log
  * - come-back: the first edit after not editing for six months. Users who came back
  *   only to read cannot be found.
+ * - collaborated-page: each level at the time a page the user created first had that
+ *   many other users editing it
  *
  * Reverts do not count, as when the achievements are given for an edit. Levels that the
  * user already has are left as they are, and only the missing levels are added.
@@ -116,6 +119,9 @@ class BackfillAchievements extends Maintenance {
 		}
 		if ( isset( $registry[Constants::ACHV_KEY_COME_BACK] ) ) {
 			$found[Constants::ACHV_KEY_COME_BACK] = $this->findComeBacks();
+		}
+		if ( isset( $registry[Constants::ACHV_KEY_COLLABORATED_PAGE] ) ) {
+			$foundStats[Constants::ACHV_KEY_COLLABORATED_PAGE] = $this->findCollaboratedPages();
 		}
 
 		$dryRun = $this->hasOption( 'dry-run' );
@@ -215,6 +221,40 @@ class BackfillAchievements extends Maintenance {
 			}
 		}
 		return $count;
+	}
+
+	/**
+	 * @return array[] [ user id, user name, the largest number of other users who edited one
+	 *  page the user created, timestamp getter ] for each user who created a page
+	 */
+	private function findCollaboratedPages(): array {
+		/** @var CollaboratorLookup $lookup */
+		$lookup = $this->getServiceContainer()->getService( 'AchievementBadgesCollaboratorLookup' );
+		$dbr = $this->getReplicaDB();
+		$creators = $dbr->newSelectQueryBuilder()
+			->select( [ 'actor_id', 'actor_user', 'actor_name' ] )
+			->distinct()
+			->from( 'revision' )
+			->join( 'actor', null, 'actor_id = rev_actor' )
+			->where( [ 'rev_parent_id' => 0, $dbr->expr( 'actor_user', '!=', null ) ] )
+			->caller( __METHOD__ )
+			->fetchResultSet();
+		$users = [];
+		foreach ( $creators as $creator ) {
+			$collaborations = $lookup->getCollaborations( (int)$creator->actor_id );
+			$max = CollaboratorLookup::getMaxCollaborators( $collaborations );
+			if ( $max === 0 ) {
+				continue;
+			}
+			$users[] = [
+				(int)$creator->actor_user,
+				$creator->actor_name,
+				$max,
+				static fn ( int $threshold ) =>
+					CollaboratorLookup::getNthCollaboratorTimestamp( $collaborations, $threshold ),
+			];
+		}
+		return $users;
 	}
 
 	private function getUserThatCanEarn( string $key, int $userId, string $userName ): ?UserIdentityValue {

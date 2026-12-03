@@ -125,6 +125,9 @@ final class Constants {
 	/** @var string */
 	public const ACHV_KEY_ENABLE_GADGET = 'enable-gadget';
 
+	/** @var string */
+	public const ACHV_KEY_COLLABORATED_PAGE = 'collaborated-page';
+
 	/** This class is for namespacing constants only. Forbid construction.
 	 * @return never
 	 * @throws FatalError

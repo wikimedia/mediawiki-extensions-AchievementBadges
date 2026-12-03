@@ -56,6 +56,7 @@
 			"services": [
 				"MainConfig",
 				"AchievementBadgesAchievementManager",
+				"AchievementBadgesCollaboratorLookup",
 				"ConnectionProvider",
 				"RevisionStore",
 				"UserEditTracker",

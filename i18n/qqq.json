@@ -198,5 +198,14 @@
 	"achievementbadges-achievement-description-move-page": "{{doc-achievementbadges-achievement-description}}",
 	"achievementbadges-achievement-name-enable-gadget": "{{doc-achievementbadges-achievement-name}}",
 	"achievementbadges-achievement-hint-enable-gadget": "{{doc-achievementbadges-achievement-hint}}",
-	"achievementbadges-achievement-description-enable-gadget": "{{doc-achievementbadges-achievement-description}}\n\nA gadget is a tool that users can turn on from their preferences."
+	"achievementbadges-achievement-description-enable-gadget": "{{doc-achievementbadges-achievement-description}}\n\nA gadget is a tool that users can turn on from their preferences.",
+	"achievementbadges-achievement-name-collaborated-page-0": "{{doc-achievementbadges-achievement-name}}",
+	"achievementbadges-achievement-hint-collaborated-page-0": "{{doc-achievementbadges-achievement-hint}}",
+	"achievementbadges-achievement-description-collaborated-page-0": "{{doc-achievementbadges-achievement-description}}\n\nOther users are registered users other than the creator who are not bots. Reverts and edits that were reverted do not count. Only content pages that are not redirects count.",
+	"achievementbadges-achievement-name-collaborated-page-1": "{{doc-achievementbadges-achievement-name}}",
+	"achievementbadges-achievement-hint-collaborated-page-1": "{{doc-achievementbadges-achievement-hint}}",
+	"achievementbadges-achievement-description-collaborated-page-1": "{{doc-achievementbadges-achievement-description}}\n\nOther users are registered users other than the creator who are not bots. Reverts and edits that were reverted do not count. Only content pages that are not redirects count.",
+	"achievementbadges-achievement-name-collaborated-page-2": "{{doc-achievementbadges-achievement-name}}",
+	"achievementbadges-achievement-hint-collaborated-page-2": "{{doc-achievementbadges-achievement-hint}}",
+	"achievementbadges-achievement-description-collaborated-page-2": "{{doc-achievementbadges-achievement-description}}\n\nOther users are registered users other than the creator who are not bots. Reverts and edits that were reverted do not count. Only content pages that are not redirects count."
 }

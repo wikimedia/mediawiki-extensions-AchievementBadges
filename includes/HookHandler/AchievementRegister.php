@@ -10,6 +10,7 @@ use ExtensionRegistry;
 use File;
 use MediaWiki\Extension\AchievementBadges\AchievementDateLookup;
 use MediaWiki\Extension\AchievementBadges\AchievementManager;
+use MediaWiki\Extension\AchievementBadges\CollaboratorLookup;
 use MediaWiki\Extension\AchievementBadges\Constants;
 use MediaWiki\Logger\LoggerFactory;
 use MediaWiki\MainConfigNames;
@@ -42,6 +43,7 @@ class AchievementRegister implements
 {
 	private Config $config;
 	private AchievementManager $achievementManager;
+	private CollaboratorLookup $collaboratorLookup;
 	private IConnectionProvider $dbProvider;
 	private RevisionStore $revisionStore;
 	private UserEditTracker $userEditTracker;
@@ -52,6 +54,7 @@ class AchievementRegister implements
 	public function __construct(
 		Config $config,
 		AchievementManager $achievementManager,
+		CollaboratorLookup $collaboratorLookup,
 		IConnectionProvider $dbProvider,
 		RevisionStore $revisionStore,
 		UserEditTracker $userEditTracker,
@@ -60,6 +63,7 @@ class AchievementRegister implements
 	) {
 		$this->config = $config;
 		$this->achievementManager = $achievementManager;
+		$this->collaboratorLookup = $collaboratorLookup;
 		$this->dbProvider = $dbProvider;
 		$this->revisionStore = $revisionStore;
 		$this->userEditTracker = $userEditTracker;
@@ -173,6 +177,11 @@ class AchievementRegister implements
 				'priority' => 500,
 			] + $this->getImages( Constants::ACHV_KEY_ENABLE_GADGET );
 		}
+		$achievements[Constants::ACHV_KEY_COLLABORATED_PAGE] = [
+			'type' => 'stats',
+			'thresholds' => [ 1, 5, 20 ],
+			'priority' => 300,
+		] + $this->getImages( Constants::ACHV_KEY_COLLABORATED_PAGE, 3 );
 	}
 
 	/**
@@ -368,6 +377,30 @@ class AchievementRegister implements
 		}
 		$this->checkAnniversaryAchievement( $user );
 		$this->checkComeBackAchievement( $user );
+		$this->checkCollaboratedPageAchievement( $user );
+	}
+
+	/**
+	 * Checks how many other users edited a page the user created. It is checked daily rather
+	 * than when the others edit, so that edits reverted in the meantime are left out.
+	 *
+	 * @param User $user
+	 */
+	private function checkCollaboratedPageAchievement( User $user ): void {
+		$registry = $this->config->get( Constants::CONFIG_KEY_ACHIEVEMENTS );
+		if ( !isset( $registry[Constants::ACHV_KEY_COLLABORATED_PAGE] ) ) {
+			return;
+		}
+		$collaborations = $this->collaboratorLookup->getCollaborations( $user->getActorId() );
+		$this->achievementManager->awardForStats(
+			Constants::ACHV_KEY_COLLABORATED_PAGE,
+			$user,
+			CollaboratorLookup::getMaxCollaborators( $collaborations ),
+			static fn ( int $threshold ) => CollaboratorLookup::getNthCollaboratorTimestamp(
+				$collaborations,
+				$threshold
+			)
+		);
 	}
 
 	private function checkAnniversaryAchievement( User $user ): void {
