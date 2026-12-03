@@ -57,6 +57,41 @@ class AchievementDateLookup {
 		);
 	}
 
+	/**
+	 * When the user first signed up. An account that other accounts were merged into
+	 * (for example by the UserMerge extension) also holds the account creation log
+	 * entries of those accounts, and the earliest of them counts as the registration.
+	 *
+	 * @param int $actorId
+	 * @param string|null $registration Registration timestamp of the user
+	 * @return string|null Timestamp in TS_MW, or null if it is unknown
+	 */
+	public function getFirstRegistration( int $actorId, ?string $registration ): ?string {
+		$timestamps = [];
+		if ( $registration ) {
+			$timestamps[] = ConvertibleTimestamp::convert( TS_MW, $registration );
+		}
+		if ( $actorId !== 0 ) {
+			$dbr = $this->dbProvider->getReplicaDatabase();
+			$created = $dbr->newSelectQueryBuilder()
+				->select( 'MIN(log_timestamp)' )
+				->from( 'logging' )
+				->where( [
+					'log_type' => 'newusers',
+					// Actions done by the new user itself, not 'create2' or 'byemail'
+					// which another user does
+					'log_action' => [ 'create', 'autocreate' ],
+					'log_actor' => $actorId,
+				] )
+				->caller( __METHOD__ )
+				->fetchField();
+			if ( $created ) {
+				$timestamps[] = ConvertibleTimestamp::convert( TS_MW, $created );
+			}
+		}
+		return $timestamps ? min( $timestamps ) : null;
+	}
+
 	private function getNthRevisionTimestamp( int $actorId, int $n, array $conds ): ?string {
 		if ( $actorId === 0 || $n < 1 ) {
 			return null;

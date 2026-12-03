@@ -221,7 +221,10 @@ class AchievementRegister implements
 		$this->achievementManager->award(
 			Constants::ACHV_KEY_SIGN_UP,
 			$user,
-			$user->getRegistration() ?: null
+			$this->dateLookup->getFirstRegistration(
+				$user->getActorId(),
+				$user->getRegistration() ?: null
+			)
 		);
 	}
 
@@ -368,7 +371,10 @@ class AchievementRegister implements
 	}
 
 	private function checkAnniversaryAchievement( User $user ): void {
-		$registration = $user->getRegistration();
+		$registration = $this->dateLookup->getFirstRegistration(
+			$user->getActorId(),
+			$user->getRegistration() ?: null
+		);
 		if ( !$registration ) {
 			return;
 		}

@@ -2,6 +2,7 @@
 
 namespace MediaWiki\Extension\AchievementBadges\Tests\Integration;
 
+use ManualLogEntry;
 use MediaWiki\Extension\AchievementBadges\Constants;
 use MediaWiki\Extension\AchievementBadges\Maintenance\FixAchievementTimestamps;
 use MediaWiki\Tests\Maintenance\MaintenanceBaseTestCase;
@@ -78,6 +79,39 @@ class FixAchievementTimestampsTest extends MaintenanceBaseTestCase {
 			[ Constants::ACHV_KEY_ANNIVERSARY, '20220301000000' ],
 		], $actual );
 		$this->expectOutputRegex( '/Moved 5 achievements/' );
+	}
+
+	public function testFixFromMergedAccount() {
+		$this->overrideConfigValue( Constants::CONFIG_KEY_ACHIEVEMENTS, [] );
+		ConvertibleTimestamp::setFakeTime( '20200301000000' );
+		$user = $this->getMutableTestUser()->getUser();
+		// The creation of an older account merged into this user
+		$logEntry = new ManualLogEntry( 'newusers', 'create' );
+		$logEntry->setPerformer( $user );
+		$logEntry->setTarget( $user->getUserPage() );
+		$logEntry->setTimestamp( '20190101000000' );
+		$logEntry->setParameters( [ '4::userid' => $user->getId() + 1000 ] );
+		$logEntry->insert();
+
+		$this->registerAchievements();
+		ConvertibleTimestamp::setFakeTime( '20230101000000' );
+		$manager = $this->getServiceContainer()->getService( 'AchievementBadgesAchievementManager' );
+		$manager->award( Constants::ACHV_KEY_SIGN_UP, $user );
+		$manager->awardForStats( Constants::ACHV_KEY_ANNIVERSARY, $user, 2 );
+		ConvertibleTimestamp::setFakeTime( false );
+
+		$this->maintenance->execute();
+
+		$actual = [];
+		foreach ( $this->getTimestamps( $user ) as $row ) {
+			$actual[] = [ $row->log_action, $row->log_timestamp ];
+		}
+		$this->assertSame( [
+			[ Constants::ACHV_KEY_SIGN_UP, '20190101000000' ],
+			[ Constants::ACHV_KEY_ANNIVERSARY, '20200101000000' ],
+			[ Constants::ACHV_KEY_ANNIVERSARY, '20210101000000' ],
+		], $actual );
+		$this->expectOutputRegex( '/Moved 3 achievements/' );
 	}
 
 	public function testDryRunChangesNothing() {

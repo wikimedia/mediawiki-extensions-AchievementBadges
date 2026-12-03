@@ -16,7 +16,8 @@ require_once "$IP/maintenance/Maintenance.php";
 /**
  * Moves achievements that were recorded later than they were earned to the time they
  * were earned: the sign-up achievement of accounts older than it, and levels of the edit
- * count, page creation and anniversary achievements that were awarded at once.
+ * count, page creation and anniversary achievements that were awarded at once. The sign-up
+ * and anniversaries count from the earliest registration of the accounts merged into the user.
  * An achievement is only moved earlier, never later.
  */
 class FixAchievementTimestamps extends Maintenance {
@@ -70,7 +71,10 @@ class FixAchievementTimestamps extends Maintenance {
 				$params = LogEntryBase::extractParams( $row->log_params );
 				$index = $params['5::index'] ?? null;
 				$threshold = $index === null ? null : ( $registry[$key]['thresholds'][$index] ?? null );
-				$registration = $row->user_registration;
+				$registration = $dateLookup->getFirstRegistration(
+					(int)$row->log_actor,
+					$row->user_registration
+				);
 
 				$earned = null;
 				if ( $key === Constants::ACHV_KEY_SIGN_UP ) {
