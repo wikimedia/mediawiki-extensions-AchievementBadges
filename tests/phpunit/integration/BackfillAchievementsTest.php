@@ -2,6 +2,7 @@
 
 namespace MediaWiki\Extension\AchievementBadges\Tests\Integration;
 
+use ManualLogEntry;
 use MediaWiki\Extension\AchievementBadges\Constants;
 use MediaWiki\Extension\AchievementBadges\Maintenance\BackfillAchievements;
 use MediaWiki\Tests\Maintenance\MaintenanceBaseTestCase;
@@ -61,6 +62,110 @@ class BackfillAchievementsTest extends MaintenanceBaseTestCase {
 			Constants::ACHV_KEY_COME_BACK => [ 'type' => 'instant' ],
 		] );
 		return $user;
+	}
+
+	private function getEarnedLevels( User $user ): array {
+		$rows = $this->getDb()->newSelectQueryBuilder()
+			->select( [ 'log_action', 'log_timestamp' ] )
+			->from( 'logging' )
+			->join( 'actor', null, 'actor_id = log_actor' )
+			->where( [ 'log_type' => Constants::LOG_TYPE, 'actor_user' => $user->getId() ] )
+			->orderBy( [ 'log_action', 'log_timestamp' ] )
+			->caller( __METHOD__ )
+			->fetchResultSet();
+		$earned = [];
+		foreach ( $rows as $row ) {
+			$earned[] = "{$row->log_action} {$row->log_timestamp}";
+		}
+		return $earned;
+	}
+
+	private function registerAllAchievements(): void {
+		$achievements = [
+			Constants::ACHV_KEY_SIGN_UP => [ 'type' => 'instant' ],
+			Constants::ACHV_KEY_ANNIVERSARY => [ 'type' => 'stats', 'thresholds' => [ 1, 2 ] ],
+			Constants::ACHV_KEY_EDIT_PAGE => [ 'type' => 'stats', 'thresholds' => [ 1, 3 ] ],
+			Constants::ACHV_KEY_CREATE_PAGE => [ 'type' => 'stats', 'thresholds' => [ 1, 2 ] ],
+			Constants::ACHV_KEY_EDIT_SIZE => [ 'type' => 'stats', 'thresholds' => [ 1000, 5000 ] ],
+			Constants::ACHV_KEY_LONG_USER_PAGE => [ 'type' => 'instant' ],
+			Constants::ACHV_KEY_THANKS => [ 'type' => 'instant' ],
+			Constants::ACHV_KEY_BE_THANKED => [ 'type' => 'instant' ],
+		];
+		foreach ( [ 'sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday' ] as $day ) {
+			$achievements["contribs-$day"] = [ 'type' => 'instant' ];
+		}
+		$this->overrideConfigValue( Constants::CONFIG_KEY_ACHIEVEMENTS, $achievements );
+	}
+
+	/**
+	 * @return User[] The user who did everything, and the user who thanked them
+	 */
+	private function makeUsersWithEdits(): array {
+		$this->overrideConfigValue( Constants::CONFIG_KEY_ACHIEVEMENTS, [] );
+		$this->overrideConfigValue( 'Localtimezone', 'UTC' );
+		// A Tuesday
+		ConvertibleTimestamp::setFakeTime( '20190101000000' );
+		$user = $this->getMutableTestUser()->getUser();
+		$thanker = $this->getMutableTestUser()->getUser();
+		$this->editPage( 'Backfill page', str_repeat( 'a', 1200 ), '', NS_MAIN, $user );
+		ConvertibleTimestamp::setFakeTime( '20190102000000' );
+		$this->editPage( $user->getUserPage(), str_repeat( 'b', 600 ), '', NS_MAIN, $user );
+		ConvertibleTimestamp::setFakeTime( '20190102010000' );
+		$this->editPage( 'Backfill page', str_repeat( 'a', 1300 ), '', NS_MAIN, $user );
+		// A revert on Thursday does not count
+		ConvertibleTimestamp::setFakeTime( '20190103000000' );
+		$this->editPage( 'Backfill page', str_repeat( 'a', 1200 ), '', NS_MAIN, $user );
+
+		ConvertibleTimestamp::setFakeTime( '20190104000000' );
+		$logEntry = new ManualLogEntry( 'thanks', 'thank' );
+		$logEntry->setPerformer( $thanker );
+		$logEntry->setTarget( $user->getUserPage() );
+		$logEntry->insert();
+
+		// The script runs on a later day
+		ConvertibleTimestamp::setFakeTime( '20200601000000' );
+		$this->registerAllAchievements();
+		return [ $user, $thanker ];
+	}
+
+	public function testBackfillAll() {
+		[ $user, $thanker ] = $this->makeUsersWithEdits();
+
+		$this->maintenance->execute();
+		$this->assertSame( [
+			'anniversary 20200101000000',
+			'be-thanked 20190104000000',
+			'contribs-wednesday 20190102000000',
+			'create-page 20190101000000',
+			'create-page 20190102000000',
+			'edit-page 20190101000000',
+			'edit-page 20190102010000',
+			'edit-size 20190101000000',
+			'long-user-page 20190102000000',
+			'sign-up 20190101000000',
+		], $this->getEarnedLevels( $user ) );
+		$this->assertContains( 'thanks 20190104000000', $this->getEarnedLevels( $thanker ) );
+
+		$notifications = $this->getDb()->newSelectQueryBuilder()
+			->select( '1' )
+			->from( 'echo_event' )
+			->where( [ 'event_type' => Constants::EVENT_KEY_EARN ] )
+			->caller( __METHOD__ )
+			->fetchRowCount();
+		$this->assertSame( 0, $notifications );
+	}
+
+	public function testBackfillOnlyMissingLevels() {
+		[ $user ] = $this->makeUsersWithEdits();
+		$manager = $this->getServiceContainer()->getService( 'AchievementBadgesAchievementManager' );
+		$manager->awardForStats( Constants::ACHV_KEY_EDIT_PAGE, $user, 1, null, false );
+
+		$this->maintenance->execute();
+		$earned = $this->getEarnedLevels( $user );
+		$this->assertContains( 'edit-page 20200601000000', $earned );
+		$this->assertContains( 'edit-page 20190102010000', $earned );
+		$this->assertNotContains( 'edit-page 20190101000000', $earned );
+		ConvertibleTimestamp::setFakeTime( false );
 	}
 
 	public function testBackfill() {

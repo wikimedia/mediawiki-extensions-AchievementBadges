@@ -97,13 +97,16 @@ class AchievementManager {
 	 *  that levels found late are not all recorded at the same moment.
 	 *  It may return null to record the level now.
 	 *  Signature: function ( int $threshold ): ?string
+	 * @param bool $notify Whether to notify the user. Achievements found from past
+	 *  records are given without a notification.
 	 * @throws InvalidArgumentException If the achievement is not a stats achievement
 	 */
 	public function awardForStats(
 		string $key,
 		UserIdentity $user,
 		int $stats,
-		?callable $getTimestamp = null
+		?callable $getTimestamp = null,
+		bool $notify = true
 	): void {
 		$user = $this->userFactory->newFromUserIdentity( $user );
 		if ( !$this->canEarn( $user ) ) {
@@ -131,7 +134,7 @@ class AchievementManager {
 			if ( $stats >= $thresholds[$i] ) {
 				$this->logger->debug( $user->getName() . " exceeds {$i}-index threshold of $key" );
 				$timestamp = $getTimestamp ? $getTimestamp( $thresholds[$i] ) : null;
-				$this->awardInternal( $key, $user, $i, $timestamp );
+				$this->awardInternal( $key, $user, $i, $timestamp, $notify );
 			} else {
 				break;
 			}
