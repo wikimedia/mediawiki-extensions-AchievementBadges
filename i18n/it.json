@@ -7,6 +7,9 @@
 		]
 	},
 	"achievementbadges-anon-text": "Accedi per vedere gli obiettivi.",
+	"achievementbadges-view": "Visualizza",
+	"achievementbadges-view-type": "Per tipo",
+	"achievementbadges-timeline-years": "Anni",
 	"special-shareachievement-invalid": "Accesso non valido",
 	"special-shareachievement-invalid-username": "Nome utente non valido",
 	"special-shareachievement-invalid-achievement-name": "Nome dell'obiettivo non valido",
@@ -50,5 +53,7 @@
 	"achievementbadges-achievement-hint-contribs-saturday": "Contribuisci un sabato, dopo il giorno della tua prima modifica",
 	"achievementbadges-achievement-name-thanks": "Grazie!",
 	"achievementbadges-achievement-description-thanks": "Hai ringraziato qualcuno per la modifica.",
-	"achievementbadges-achievement-description-be-thanked": "Qualcuno ti ha {{GENDER:$1|ringraziato|ringraziata|ringraziato/a}} per la tua modifica."
+	"achievementbadges-achievement-description-be-thanked": "Qualcuno ti ha {{GENDER:$1|ringraziato|ringraziata|ringraziato/a}} per la tua modifica.",
+	"achievementbadges-achievement-name-anniversary-1": "Due candele",
+	"achievementbadges-achievement-name-anniversary-5": "Sei candele"
 }

@@ -56,5 +56,15 @@
 	"achievementbadges-achievement-description-be-thanked": "Et huet een {{GENDER:$1|Iech}} fir Är Ännerung Merci gesot.",
 	"achievementbadges-achievement-name-dark-mode": "Nuetseil",
 	"achievementbadges-achievement-description-dark-mode": "{{GENDER:$1|Dir}} hutt den däischtere Modus aktivéiert.",
-	"achievementbadges-achievement-description-upload-file": "{{GENDER:$1|Dir}} hutt e Fichier eropgelueden."
+	"achievementbadges-achievement-description-upload-file": "{{GENDER:$1|Dir}} hutt e Fichier eropgelueden.",
+	"achievementbadges-achievement-name-anniversary-0": "Éischt Käerz",
+	"achievementbadges-achievement-name-anniversary-1": "Zwou Käerzen",
+	"achievementbadges-achievement-name-anniversary-2": "Dräi Käerzen",
+	"achievementbadges-achievement-name-anniversary-3": "Véier Käerzen",
+	"achievementbadges-achievement-name-anniversary-4": "Fënnef Käerzen",
+	"achievementbadges-achievement-name-anniversary-5": "Sechs Käerzen",
+	"achievementbadges-achievement-name-anniversary-6": "Siwe Käerzen",
+	"achievementbadges-achievement-name-anniversary-7": "Aacht Käerzen",
+	"achievementbadges-achievement-name-anniversary-8": "Néng Käerzen",
+	"achievementbadges-achievement-name-anniversary-9": "Nummer Zéng"
 }
