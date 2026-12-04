@@ -36,7 +36,7 @@ class SpecialAchievementsTest extends SpecialPageTestBase {
 	}
 
 	/** @return array */
-	public function provideExecutionVariables() {
+	public static function provideExecutionVariables() {
 		$whenBeta = true;
 		$whenNotBeta = false;
 
