@@ -191,5 +191,14 @@
 	"achievementbadges-achievement-description-move-page": "{{GENDER:$1|Adiga}} waxaad wareejisay bog.",
 	"achievementbadges-achievement-name-enable-gadget": "Tijaabiye",
 	"achievementbadges-achievement-hint-enable-gadget": "{{GENDER:$1|Ka dhig}} wiki-ga mid wax yar kaaga gaar ah.",
-	"achievementbadges-achievement-description-enable-gadget": "{{GENDER:$1|Adiga}} waxaad hawlgelisay qalab dheeraad ah."
+	"achievementbadges-achievement-description-enable-gadget": "{{GENDER:$1|Adiga}} waxaad hawlgelisay qalab dheeraad ah.",
+	"achievementbadges-achievement-name-collaborated-page-0": "Wadajir loo qoray",
+	"achievementbadges-achievement-hint-collaborated-page-0": "Boggu si ka wanaagsan ayuu u kobcaa marka gacmo badan wax ku biiriyaan.",
+	"achievementbadges-achievement-description-collaborated-page-0": "Isticmaale kale ayaa wax ka beddelay bog aad abuurtay {{GENDER:$1|adigu}}.",
+	"achievementbadges-achievement-name-collaborated-page-1": "Isbeddellada",
+	"achievementbadges-achievement-hint-collaborated-page-1": "Meel u bannee dadka kale si ay wax ugu kordhiyaan.",
+	"achievementbadges-achievement-description-collaborated-page-1": "Shan isticmaale oo kale ayaa wax ka beddelay hal bog oo aad abuurtay {{GENDER:$1|adigu}}.",
+	"achievementbadges-achievement-name-collaborated-page-2": "Isku dar",
+	"achievementbadges-achievement-hint-collaborated-page-2": "Bogagga qaar waxay ugu dambayn noqdaan hanti ay wada leeyihiin dhammaan dadka.",
+	"achievementbadges-achievement-description-collaborated-page-2": "20 isticmaale oo kale ayaa wax ka beddelay hal bog oo aad abuurtay {{GENDER:$1|adigu}}."
 }

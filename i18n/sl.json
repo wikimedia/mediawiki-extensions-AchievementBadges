@@ -32,6 +32,7 @@
 	"special-shareachievement-external-description": "$1 si je v projektu {{SITENAME}} {{GENDER:$1|prislužil|prislužila|prislužil_a}} dosežek $2.",
 	"special-shareachievement-header-share": "Deljenje",
 	"special-shareachievement-item-facebook": "Facebook",
+	"special-shareachievement-item-share": "Deli",
 	"special-shareachievement-item-twitter": "Twitter",
 	"special-shareachievement-tweet": "V projektu {{SITENAME}} sem si pravkar {{GENDER:$1|prislužil|prislužila|prislužil_a}} dosežek $2! $3",
 	"special-shareachievement-tweet-viewer": "$1 si je v projektu {{SITENAME}} pravkar {{GENDER:$1|prislužil|prislužila|prislužil_a}} dosežek $2! $3",
@@ -182,5 +183,14 @@
 	"achievementbadges-achievement-description-move-page": "{{GENDER:$1|Prestavili}} ste stran.",
 	"achievementbadges-achievement-name-enable-gadget": "Mojster",
 	"achievementbadges-achievement-hint-enable-gadget": "{{GENDER:$1|Napravite}} viki malo bolj {{GENDER:$1|vaš}}.",
-	"achievementbadges-achievement-description-enable-gadget": "{{GENDER:$1|Vklopili}} ste pripomoček."
+	"achievementbadges-achievement-description-enable-gadget": "{{GENDER:$1|Vklopili}} ste pripomoček.",
+	"achievementbadges-achievement-name-collaborated-page-0": "Napisano skupaj",
+	"achievementbadges-achievement-hint-collaborated-page-0": "Stran raste bolje z več rokami.",
+	"achievementbadges-achievement-description-collaborated-page-0": "En drug uporabnik je urejal stran, ki {{GENDER:$1|ste jo ustvarili}}.",
+	"achievementbadges-achievement-name-collaborated-page-1": "Zaplate",
+	"achievementbadges-achievement-hint-collaborated-page-1": "Pustite prostor za druge, da prispevajo.",
+	"achievementbadges-achievement-description-collaborated-page-1": "Pet drugih uporabnikov je urejalo stran, ki {{GENDER:$1|ste jo ustvarili}}.",
+	"achievementbadges-achievement-name-collaborated-page-2": "Mozaik",
+	"achievementbadges-achievement-hint-collaborated-page-2": "Nekatere strani so na koncu last vseh.",
+	"achievementbadges-achievement-description-collaborated-page-2": "20 drugih uporabnikov je urejalo stran, ki {{GENDER:$1|ste jo ustvarili}}."
 }
