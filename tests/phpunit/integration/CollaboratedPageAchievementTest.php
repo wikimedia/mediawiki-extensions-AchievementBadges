@@ -4,6 +4,7 @@ namespace MediaWiki\Extension\AchievementBadges\Tests\Integration;
 
 use MediaWiki\Context\RequestContext;
 use MediaWiki\Deferred\DeferredUpdates;
+use MediaWiki\Extension\AchievementBadges\Backfill\CollaboratedPageFinder;
 use MediaWiki\Extension\AchievementBadges\Constants;
 use MediaWiki\Extension\AchievementBadges\HookHandler\AchievementRegister;
 use MediaWiki\Extension\AchievementBadges\Maintenance\BackfillAchievements;
@@ -21,6 +22,8 @@ use Wikimedia\Timestamp\ConvertibleTimestamp;
  * @covers \MediaWiki\Extension\AchievementBadges\HookHandler\AchievementRegister
  * @covers \MediaWiki\Extension\AchievementBadges\CollaboratorLookup
  * @covers \MediaWiki\Extension\AchievementBadges\Maintenance\BackfillAchievements
+ * @covers \MediaWiki\Extension\AchievementBadges\AchievementBackfiller
+ * @covers \MediaWiki\Extension\AchievementBadges\Backfill\CollaboratedPageFinder
  */
 class CollaboratedPageAchievementTest extends MediaWikiIntegrationTestCase {
 	use TempUserTestTrait;
@@ -31,6 +34,7 @@ class CollaboratedPageAchievementTest extends MediaWikiIntegrationTestCase {
 		$this->overrideConfigValue( Constants::CONFIG_KEY_ACHIEVEMENTS, [
 			Constants::ACHV_KEY_COLLABORATED_PAGE => [
 				'type' => 'stats',
+				'backfill' => CollaboratedPageFinder::SPEC,
 				'thresholds' => [ 1, 2, 3 ],
 			],
 		] );

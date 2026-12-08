@@ -204,5 +204,17 @@
 	"achievementbadges-achievement-description-collaborated-page-1": "직접 {{GENDER:$1|만든}} 문서 하나를 다른 사용자 5명이 편집했습니다.",
 	"achievementbadges-achievement-name-collaborated-page-2": "조각보",
 	"achievementbadges-achievement-hint-collaborated-page-2": "어떤 문서는 모두의 문서가 됩니다.",
-	"achievementbadges-achievement-description-collaborated-page-2": "직접 {{GENDER:$1|만든}} 문서 하나를 다른 사용자 20명이 편집했습니다."
+	"achievementbadges-achievement-description-collaborated-page-2": "직접 {{GENDER:$1|만든}} 문서 하나를 다른 사용자 20명이 편집했습니다.",
+	"group-achievement-manager": "도전과제 관리자",
+	"group-achievement-manager-member": "{{GENDER:$1|도전과제 관리자}}",
+	"grouppage-achievement-manager": "{{ns:project}}:도전과제 관리자",
+	"right-achievementbadges-backfill": "예전 기록으로 도전과제 소급",
+	"action-achievementbadges-backfill": "예전 기록으로 도전과제 소급",
+	"grant-achievementbadges-backfill": "예전 기록으로 도전과제 소급",
+	"apihelp-backfillachievements-summary": "도전과제가 생기기 전에 그 도전과제를 달성한 사용자를 예전 기록에서 찾아 도전과제를 줍니다.",
+	"apihelp-backfillachievements-param-key": "줄 도전과제입니다.",
+	"apihelp-backfillachievements-param-notify": "사용자에게 도전과제 알림을 보냅니다. 이 값이 없으면 알림 없이 도전과제를 줍니다.",
+	"apihelp-backfillachievements-param-dryrun": "아무것도 주지 않고, 단계마다 받을 사용자 수만 셉니다. 이 값이 없으면 도전과제를 주는 작업을 예약합니다.",
+	"apihelp-backfillachievements-example-dryrun": "함께 쓴 문서 도전과제를 받을 사용자 수 세기",
+	"apihelp-backfillachievements-example-run": "함께 쓴 문서 도전과제 주기"
 }

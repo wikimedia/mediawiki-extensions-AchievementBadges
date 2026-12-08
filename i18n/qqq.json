@@ -207,5 +207,17 @@
 	"achievementbadges-achievement-description-collaborated-page-1": "{{doc-achievementbadges-achievement-description}}\n\nOther users are registered users other than the creator who are not bots. Reverts and edits that were reverted do not count. Only content pages that are not redirects count.",
 	"achievementbadges-achievement-name-collaborated-page-2": "{{doc-achievementbadges-achievement-name}}",
 	"achievementbadges-achievement-hint-collaborated-page-2": "{{doc-achievementbadges-achievement-hint}}",
-	"achievementbadges-achievement-description-collaborated-page-2": "{{doc-achievementbadges-achievement-description}}\n\nOther users are registered users other than the creator who are not bots. Reverts and edits that were reverted do not count. Only content pages that are not redirects count."
+	"achievementbadges-achievement-description-collaborated-page-2": "{{doc-achievementbadges-achievement-description}}\n\nOther users are registered users other than the creator who are not bots. Reverts and edits that were reverted do not count. Only content pages that are not redirects count.",
+	"group-achievement-manager": "{{doc-group|achievement-manager}}\nThe group can give achievements from past records with [[Special:ApiHelp/backfillachievements]].",
+	"group-achievement-manager-member": "{{doc-group|achievement-manager|member}}",
+	"grouppage-achievement-manager": "{{doc-group|achievement-manager|page}}",
+	"right-achievementbadges-backfill": "{{doc-right|achievementbadges-backfill}}\nGiving achievements that users earned before the achievements existed, found from past records such as edits and logs.",
+	"action-achievementbadges-backfill": "{{doc-action|achievementbadges-backfill}}",
+	"grant-achievementbadges-backfill": "{{doc-grant|achievementbadges-backfill}}",
+	"apihelp-backfillachievements-summary": "{{doc-apihelp-summary|backfillachievements}}",
+	"apihelp-backfillachievements-param-key": "{{doc-apihelp-param|backfillachievements|key}}",
+	"apihelp-backfillachievements-param-notify": "{{doc-apihelp-param|backfillachievements|notify}}",
+	"apihelp-backfillachievements-param-dryrun": "{{doc-apihelp-param|backfillachievements|dryrun}}",
+	"apihelp-backfillachievements-example-dryrun": "{{doc-apihelp-example|backfillachievements}}\n\nThe collaborated-page achievement is the one with the name {{msg-mw|achievementbadges-achievement-name-collaborated-page-0}}.",
+	"apihelp-backfillachievements-example-run": "{{doc-apihelp-example|backfillachievements}}"
 }

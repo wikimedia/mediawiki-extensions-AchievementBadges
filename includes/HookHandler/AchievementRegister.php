@@ -10,6 +10,17 @@ use ExtensionRegistry;
 use File;
 use MediaWiki\Extension\AchievementBadges\AchievementDateLookup;
 use MediaWiki\Extension\AchievementBadges\AchievementManager;
+use MediaWiki\Extension\AchievementBadges\Backfill\AnniversaryFinder;
+use MediaWiki\Extension\AchievementBadges\Backfill\CollaboratedPageFinder;
+use MediaWiki\Extension\AchievementBadges\Backfill\ComeBackFinder;
+use MediaWiki\Extension\AchievementBadges\Backfill\CreatedPagesFinder;
+use MediaWiki\Extension\AchievementBadges\Backfill\EditCountFinder;
+use MediaWiki\Extension\AchievementBadges\Backfill\EditSizeFinder;
+use MediaWiki\Extension\AchievementBadges\Backfill\FirstLogEntryFinder;
+use MediaWiki\Extension\AchievementBadges\Backfill\LongUserPageFinder;
+use MediaWiki\Extension\AchievementBadges\Backfill\SignUpFinder;
+use MediaWiki\Extension\AchievementBadges\Backfill\ThanksReceivedFinder;
+use MediaWiki\Extension\AchievementBadges\Backfill\WeekdayEditFinder;
 use MediaWiki\Extension\AchievementBadges\CollaboratorLookup;
 use MediaWiki\Extension\AchievementBadges\Constants;
 use MediaWiki\Logger\LoggerFactory;
@@ -72,16 +83,6 @@ class AchievementRegister implements
 		$this->dateLookup = new AchievementDateLookup( $dbProvider );
 	}
 
-	private const WEEKDAYS = [
-		Constants::ACHV_KEY_CONTRIBS_SUNDAY,
-		Constants::ACHV_KEY_CONTRIBS_MONDAY,
-		Constants::ACHV_KEY_CONTRIBS_TUESDAY,
-		Constants::ACHV_KEY_CONTRIBS_WEDNESDAY,
-		Constants::ACHV_KEY_CONTRIBS_THURSDAY,
-		Constants::ACHV_KEY_CONTRIBS_FRIDAY,
-		Constants::ACHV_KEY_CONTRIBS_SATURDAY,
-	];
-
 	/**
 	 * @inheritDoc
 	 */
@@ -96,33 +97,39 @@ class AchievementRegister implements
 		} elseif ( $config->get( Constants::CONFIG_KEY_REPLACE_ECHO_WELCOME ) ) {
 			$achievements[Constants::ACHV_KEY_SIGN_UP] = [
 				'type' => 'instant',
+				'backfill' => SignUpFinder::SPEC,
 				'priority' => 0,
 			] + $this->getImages( Constants::ACHV_KEY_SIGN_UP );
 		}
 		if ( $config->get( Constants::CONFIG_KEY_REPLACE_ECHO_THANK_YOU_EDIT ) ) {
 			$achievements[Constants::ACHV_KEY_EDIT_PAGE] = [
 				'type' => 'stats',
+				'backfill' => EditCountFinder::SPEC,
 				'thresholds' => [ 1, 10, 100, 1000, 10000 ],
 				'priority' => 200,
 			] + $this->getImages( Constants::ACHV_KEY_EDIT_PAGE, 5 );
 		}
 		$achievements[Constants::ACHV_KEY_LONG_USER_PAGE] = [
 			'type' => 'instant',
+			'backfill' => LongUserPageFinder::SPEC,
 			'priority' => 100,
 		] + $this->getImages( Constants::ACHV_KEY_LONG_USER_PAGE );
 		$achievements[Constants::ACHV_KEY_EDIT_SIZE] = [
 			'type' => 'stats',
+			'backfill' => EditSizeFinder::SPEC,
 			'thresholds' => [ 1000, 5000, 10000, 50000, 100000 ],
 			'priority' => 300,
 		] + $this->getImages( Constants::ACHV_KEY_EDIT_SIZE, 5 );
 		$achievements[Constants::ACHV_KEY_CREATE_PAGE] = [
 			'type' => 'stats',
+			'backfill' => CreatedPagesFinder::SPEC,
 			'thresholds' => [ 1, 5, 30, 100, 300, 1000 ],
 			'priority' => 300,
 		] + $this->getImages( Constants::ACHV_KEY_CREATE_PAGE, 6 );
-		foreach ( self::WEEKDAYS as $weekday ) {
+		foreach ( Constants::ACHV_KEYS_CONTRIBS as $day => $weekday ) {
 			$achievements[$weekday] = [
 				'type' => 'instant',
+				'backfill' => WeekdayEditFinder::spec( $day ),
 				'priority' => 500,
 			] + $this->getImages( $weekday );
 		}
@@ -135,10 +142,12 @@ class AchievementRegister implements
 		if ( self::isThanksEnabled() ) {
 			$achievements[Constants::ACHV_KEY_THANKS] = [
 				'type' => 'instant',
+				'backfill' => FirstLogEntryFinder::spec( 'thanks' ),
 				'priority' => 500,
 			] + $this->getImages( Constants::ACHV_KEY_THANKS );
 			$achievements[Constants::ACHV_KEY_BE_THANKED] = [
 				'type' => 'instant',
+				'backfill' => ThanksReceivedFinder::SPEC,
 				'priority' => 500,
 			] + $this->getImages( Constants::ACHV_KEY_BE_THANKED );
 		}
@@ -154,21 +163,25 @@ class AchievementRegister implements
 		}
 		$achievements[Constants::ACHV_KEY_COME_BACK] = [
 			'type' => 'instant',
+			'backfill' => ComeBackFinder::SPEC,
 			'priority' => 500,
 		] + $this->getImages( Constants::ACHV_KEY_COME_BACK );
 		if ( $config->get( MainConfigNames::EnableUploads ) ) {
 			$achievements[Constants::ACHV_KEY_UPLOAD_FILE] = [
 				'type' => 'instant',
+				'backfill' => FirstLogEntryFinder::spec( 'upload' ),
 				'priority' => 500,
 			] + $this->getImages( Constants::ACHV_KEY_UPLOAD_FILE );
 		}
 		$achievements[Constants::ACHV_KEY_ANNIVERSARY] = [
 			'type' => 'stats',
+			'backfill' => AnniversaryFinder::SPEC,
 			'thresholds' => range( 1, 13 ),
 			'priority' => 600,
 		] + $this->getImages( Constants::ACHV_KEY_ANNIVERSARY, 13 );
 		$achievements[Constants::ACHV_KEY_MOVE_PAGE] = [
 			'type' => 'instant',
+			'backfill' => FirstLogEntryFinder::spec( 'move' ),
 			'priority' => 500,
 		] + $this->getImages( Constants::ACHV_KEY_MOVE_PAGE );
 		if ( ExtensionRegistry::getInstance()->isLoaded( 'Gadgets' ) ) {
@@ -179,6 +192,7 @@ class AchievementRegister implements
 		}
 		$achievements[Constants::ACHV_KEY_COLLABORATED_PAGE] = [
 			'type' => 'stats',
+			'backfill' => CollaboratedPageFinder::SPEC,
 			'thresholds' => [ 1, 5, 20 ],
 			'priority' => 300,
 		] + $this->getImages( Constants::ACHV_KEY_COLLABORATED_PAGE, 3 );
@@ -484,7 +498,7 @@ class AchievementRegister implements
 		EditResult $editResult
 	): void {
 		if ( $wikiPage->getTitle()->equals( $user->getUserPage() ) &&
-			$revisionRecord->getSize() > 500 ) {
+			$revisionRecord->getSize() > Constants::LONG_USER_PAGE_BYTES ) {
 				$this->achievementManager->award( Constants::ACHV_KEY_LONG_USER_PAGE, $user );
 		}
 		// Set user's timezone!
@@ -498,7 +512,7 @@ class AchievementRegister implements
 			$firstEditTimestamp->offsetForUser( $user );
 			if ( $firstEditTimestamp->format( 'Ymd' ) !== $userTimestamp->format( 'Ymd' ) ) {
 				$weekday = (int)$userTimestamp->format( 'w' );
-				$this->achievementManager->award( self::WEEKDAYS[$weekday], $user );
+				$this->achievementManager->award( Constants::ACHV_KEYS_CONTRIBS[$weekday], $user );
 			}
 		}
 

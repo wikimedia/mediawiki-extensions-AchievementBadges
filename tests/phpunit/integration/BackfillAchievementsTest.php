@@ -3,6 +3,16 @@
 namespace MediaWiki\Extension\AchievementBadges\Tests\Integration;
 
 use ManualLogEntry;
+use MediaWiki\Extension\AchievementBadges\Backfill\AnniversaryFinder;
+use MediaWiki\Extension\AchievementBadges\Backfill\ComeBackFinder;
+use MediaWiki\Extension\AchievementBadges\Backfill\CreatedPagesFinder;
+use MediaWiki\Extension\AchievementBadges\Backfill\EditCountFinder;
+use MediaWiki\Extension\AchievementBadges\Backfill\EditSizeFinder;
+use MediaWiki\Extension\AchievementBadges\Backfill\FirstLogEntryFinder;
+use MediaWiki\Extension\AchievementBadges\Backfill\LongUserPageFinder;
+use MediaWiki\Extension\AchievementBadges\Backfill\SignUpFinder;
+use MediaWiki\Extension\AchievementBadges\Backfill\ThanksReceivedFinder;
+use MediaWiki\Extension\AchievementBadges\Backfill\WeekdayEditFinder;
 use MediaWiki\Extension\AchievementBadges\Constants;
 use MediaWiki\Extension\AchievementBadges\Maintenance\BackfillAchievements;
 use MediaWiki\Tests\Maintenance\MaintenanceBaseTestCase;
@@ -15,6 +25,18 @@ use Wikimedia\Timestamp\ConvertibleTimestamp;
  * @group Database
  *
  * @covers \MediaWiki\Extension\AchievementBadges\Maintenance\BackfillAchievements
+ * @covers \MediaWiki\Extension\AchievementBadges\AchievementBackfiller
+ * @covers \MediaWiki\Extension\AchievementBadges\Backfill\AnniversaryFinder
+ * @covers \MediaWiki\Extension\AchievementBadges\Backfill\BackfillQueries
+ * @covers \MediaWiki\Extension\AchievementBadges\Backfill\ComeBackFinder
+ * @covers \MediaWiki\Extension\AchievementBadges\Backfill\CreatedPagesFinder
+ * @covers \MediaWiki\Extension\AchievementBadges\Backfill\EditCountFinder
+ * @covers \MediaWiki\Extension\AchievementBadges\Backfill\EditSizeFinder
+ * @covers \MediaWiki\Extension\AchievementBadges\Backfill\FirstLogEntryFinder
+ * @covers \MediaWiki\Extension\AchievementBadges\Backfill\LongUserPageFinder
+ * @covers \MediaWiki\Extension\AchievementBadges\Backfill\SignUpFinder
+ * @covers \MediaWiki\Extension\AchievementBadges\Backfill\ThanksReceivedFinder
+ * @covers \MediaWiki\Extension\AchievementBadges\Backfill\WeekdayEditFinder
  * @covers \MediaWiki\Extension\AchievementBadges\AchievementManager
  */
 class BackfillAchievementsTest extends MaintenanceBaseTestCase {
@@ -58,8 +80,11 @@ class BackfillAchievementsTest extends MaintenanceBaseTestCase {
 		ConvertibleTimestamp::setFakeTime( false );
 
 		$this->overrideConfigValue( Constants::CONFIG_KEY_ACHIEVEMENTS, [
-			Constants::ACHV_KEY_MOVE_PAGE => [ 'type' => 'instant' ],
-			Constants::ACHV_KEY_COME_BACK => [ 'type' => 'instant' ],
+			Constants::ACHV_KEY_MOVE_PAGE => [
+				'type' => 'instant',
+				'backfill' => FirstLogEntryFinder::spec( 'move' ),
+			],
+			Constants::ACHV_KEY_COME_BACK => [ 'type' => 'instant', 'backfill' => ComeBackFinder::SPEC ],
 		] );
 		return $user;
 	}
@@ -82,17 +107,33 @@ class BackfillAchievementsTest extends MaintenanceBaseTestCase {
 
 	private function registerAllAchievements(): void {
 		$achievements = [
-			Constants::ACHV_KEY_SIGN_UP => [ 'type' => 'instant' ],
-			Constants::ACHV_KEY_ANNIVERSARY => [ 'type' => 'stats', 'thresholds' => [ 1, 2 ] ],
-			Constants::ACHV_KEY_EDIT_PAGE => [ 'type' => 'stats', 'thresholds' => [ 1, 3 ] ],
-			Constants::ACHV_KEY_CREATE_PAGE => [ 'type' => 'stats', 'thresholds' => [ 1, 2 ] ],
-			Constants::ACHV_KEY_EDIT_SIZE => [ 'type' => 'stats', 'thresholds' => [ 1000, 5000 ] ],
-			Constants::ACHV_KEY_LONG_USER_PAGE => [ 'type' => 'instant' ],
-			Constants::ACHV_KEY_THANKS => [ 'type' => 'instant' ],
-			Constants::ACHV_KEY_BE_THANKED => [ 'type' => 'instant' ],
+			Constants::ACHV_KEY_SIGN_UP => [ 'type' => 'instant', 'backfill' => SignUpFinder::SPEC ],
+			Constants::ACHV_KEY_ANNIVERSARY => [
+				'type' => 'stats',
+				'thresholds' => [ 1, 2 ],
+				'backfill' => AnniversaryFinder::SPEC,
+			],
+			Constants::ACHV_KEY_EDIT_PAGE => [
+				'type' => 'stats',
+				'thresholds' => [ 1, 3 ],
+				'backfill' => EditCountFinder::SPEC,
+			],
+			Constants::ACHV_KEY_CREATE_PAGE => [
+				'type' => 'stats',
+				'thresholds' => [ 1, 2 ],
+				'backfill' => CreatedPagesFinder::SPEC,
+			],
+			Constants::ACHV_KEY_EDIT_SIZE => [
+				'type' => 'stats',
+				'thresholds' => [ 1000, 5000 ],
+				'backfill' => EditSizeFinder::SPEC,
+			],
+			Constants::ACHV_KEY_LONG_USER_PAGE => [ 'type' => 'instant', 'backfill' => LongUserPageFinder::SPEC ],
+			Constants::ACHV_KEY_THANKS => [ 'type' => 'instant', 'backfill' => FirstLogEntryFinder::spec( 'thanks' ) ],
+			Constants::ACHV_KEY_BE_THANKED => [ 'type' => 'instant', 'backfill' => ThanksReceivedFinder::SPEC ],
 		];
-		foreach ( [ 'sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday' ] as $day ) {
-			$achievements["contribs-$day"] = [ 'type' => 'instant' ];
+		foreach ( Constants::ACHV_KEYS_CONTRIBS as $day => $key ) {
+			$achievements[$key] = [ 'type' => 'instant', 'backfill' => WeekdayEditFinder::spec( $day ) ];
 		}
 		$this->overrideConfigValue( Constants::CONFIG_KEY_ACHIEVEMENTS, $achievements );
 	}
@@ -126,6 +167,20 @@ class BackfillAchievementsTest extends MaintenanceBaseTestCase {
 		ConvertibleTimestamp::setFakeTime( '20200601000000' );
 		$this->registerAllAchievements();
 		return [ $user, $thanker ];
+	}
+
+	public function testBackfillOnlyGivenKeys() {
+		[ $user ] = $this->makeUsersWithEdits();
+
+		$this->maintenance->setOption( 'key', [
+			Constants::ACHV_KEY_LONG_USER_PAGE,
+			Constants::ACHV_KEY_EDIT_SIZE,
+		] );
+		$this->maintenance->execute();
+		$this->assertSame( [
+			'edit-size 20190101000000',
+			'long-user-page 20190102000000',
+		], $this->getEarnedLevels( $user ) );
 	}
 
 	public function testBackfillAll() {
@@ -194,7 +249,10 @@ class BackfillAchievementsTest extends MaintenanceBaseTestCase {
 
 	public function testSkipsInvalidUserName() {
 		$this->overrideConfigValue( Constants::CONFIG_KEY_ACHIEVEMENTS, [
-			Constants::ACHV_KEY_MOVE_PAGE => [ 'type' => 'instant' ],
+			Constants::ACHV_KEY_MOVE_PAGE => [
+				'type' => 'instant',
+				'backfill' => FirstLogEntryFinder::spec( 'move' ),
+			],
 		] );
 		// An old account whose name has a namespace prefix
 		$dbw = $this->getDb();

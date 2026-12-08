@@ -199,5 +199,17 @@
 	"achievementbadges-achievement-description-collaborated-page-1": "Five other users edited one page {{GENDER:$1|you}} created.",
 	"achievementbadges-achievement-name-collaborated-page-2": "Patchwork",
 	"achievementbadges-achievement-hint-collaborated-page-2": "Some pages end up belonging to everyone.",
-	"achievementbadges-achievement-description-collaborated-page-2": "20 other users edited one page {{GENDER:$1|you}} created."
+	"achievementbadges-achievement-description-collaborated-page-2": "20 other users edited one page {{GENDER:$1|you}} created.",
+	"group-achievement-manager": "Achievement managers",
+	"group-achievement-manager-member": "{{GENDER:$1|achievement manager}}",
+	"grouppage-achievement-manager": "{{ns:project}}:Achievement managers",
+	"right-achievementbadges-backfill": "Give achievements from past records",
+	"action-achievementbadges-backfill": "give achievements from past records",
+	"grant-achievementbadges-backfill": "Give achievements from past records",
+	"apihelp-backfillachievements-summary": "Give an achievement to the users who earned it before it existed, found from past records.",
+	"apihelp-backfillachievements-param-key": "The achievement to give.",
+	"apihelp-backfillachievements-param-notify": "Notify the users of the achievement. Without it, the achievement is given without notifications.",
+	"apihelp-backfillachievements-param-dryrun": "Only count the users who would get each level, without giving anything. Without it, a job is queued to give the achievement.",
+	"apihelp-backfillachievements-example-dryrun": "Count the users who would get the collaborated-page achievement",
+	"apihelp-backfillachievements-example-run": "Give the collaborated-page achievement"
 }

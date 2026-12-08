@@ -95,6 +95,20 @@ final class Constants {
 	/** @var string */
 	public const ACHV_KEY_CONTRIBS_SATURDAY = 'contribs-saturday';
 
+	/** Bytes a user page must be longer than for the long-user-page achievement */
+	public const LONG_USER_PAGE_BYTES = 500;
+
+	/** Keys of the weekday achievements, indexed by the day of the week from Sunday (0) */
+	public const ACHV_KEYS_CONTRIBS = [
+		self::ACHV_KEY_CONTRIBS_SUNDAY,
+		self::ACHV_KEY_CONTRIBS_MONDAY,
+		self::ACHV_KEY_CONTRIBS_TUESDAY,
+		self::ACHV_KEY_CONTRIBS_WEDNESDAY,
+		self::ACHV_KEY_CONTRIBS_THURSDAY,
+		self::ACHV_KEY_CONTRIBS_FRIDAY,
+		self::ACHV_KEY_CONTRIBS_SATURDAY,
+	];
+
 	/** @var string */
 	public const ACHV_KEY_VISUAL_EDIT = 'visual-edit';
 

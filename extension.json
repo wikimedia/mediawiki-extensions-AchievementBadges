@@ -36,6 +36,34 @@
 		"PageMoveComplete": "AchievementRegister",
 		"ChangeTagsAfterUpdateTags": "AchievementRegister"
 	},
+	"APIModules": {
+		"backfillachievements": {
+			"class": "MediaWiki\\Extension\\AchievementBadges\\Api\\ApiBackfillAchievements",
+			"services": [
+				"AchievementBadgesAchievementBackfiller",
+				"JobQueueGroup"
+			]
+		}
+	},
+	"JobClasses": {
+		"achievementBadgesBackfill": "MediaWiki\\Extension\\AchievementBadges\\Job\\BackfillAchievementsJob"
+	},
+	"AvailableRights": [
+		"achievementbadges-backfill"
+	],
+	"GroupPermissions": {
+		"achievement-manager": {
+			"achievementbadges-backfill": true
+		}
+	},
+	"GrantPermissions": {
+		"achievementbadges-backfill": {
+			"achievementbadges-backfill": true
+		}
+	},
+	"GrantPermissionGroups": {
+		"achievementbadges-backfill": "administration"
+	},
 	"ExtensionFunctions": [
 		"MediaWiki\\Extension\\AchievementBadges\\HookHandler\\MediaWikiServices::onExtensionFunction"
 	],
@@ -153,7 +181,7 @@
 		"AchievementBadgesAchievements": {
 			"value": {},
 			"merge_strategy": "array_plus_2d",
-			"description": "Contains a key-value pair list of achievements. The thresholds should not be changed."
+			"description": "Contains a key-value pair list of achievements. The thresholds should not be changed. An achievement with 'backfill', an ObjectFactory spec of an AchievementFinder, can be given from past records with backfillAchievements.php or action=backfillachievements."
 		},
 		"AchievementBadgesDisabledAchievements": {
 			"value": [],

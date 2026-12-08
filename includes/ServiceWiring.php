@@ -6,6 +6,17 @@ use MediaWiki\Logger\LoggerFactory;
 use MediaWiki\MediaWikiServices;
 
 return [
+	'AchievementBadgesAchievementBackfiller' => static function (
+		MediaWikiServices $services
+	): AchievementBackfiller {
+		return new AchievementBackfiller(
+			$services->getMainConfig(),
+			$services->getConnectionProvider(),
+			$services->getService( 'AchievementBadgesAchievementManager' ),
+			$services->getUserNameUtils(),
+			$services->getObjectFactory()
+		);
+	},
 	'AchievementBadgesAchievementManager' => static function (
 		MediaWikiServices $services
 	): AchievementManager {
