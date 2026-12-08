@@ -23,7 +23,7 @@
 	"achievementbadges-view": "보기",
 	"achievementbadges-view-type": "종류별",
 	"achievementbadges-view-timeline": "연도순",
-	"achievementbadges-timeline-year-count": "$1개 달성",
+	"achievementbadges-timeline-year-count": "{{PLURAL:$1|$1개 달성}}",
 	"achievementbadges-timeline-years": "연도",
 	"special-shareachievement": "도전과제 배지 공유",
 	"special-shareachievement-invalid": "올바르지 않은 접근입니다.",
