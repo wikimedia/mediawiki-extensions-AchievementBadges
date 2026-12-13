@@ -101,16 +101,18 @@ class SpecialAchievements extends SpecialPage {
 
 		$dataEarnedAchvs = [];
 		$dataNotEarningAchvs = [];
+		$config = $this->getConfig();
 		$lang = $this->getLanguage();
 		$showNotEarned = $target->equals( $this->getUser() );
 
 		foreach ( $allAchvs as $key => $info ) {
-			$icon = Achievement::getAchievementIcon( $lang, $info['icon'] ?? null );
+			$icon = Achievement::getAchievementIcon( $config, $lang, $info['icon'] ?? null );
 			if ( $info['type'] === 'stats' ) {
 				$max = count( $info['thresholds'] );
 				for ( $i = 0; $i < $max; $i++ ) {
 					$suffixedKey = "$key-$i";
-					$icon = Achievement::getAchievementIcon( $lang, Achievement::getIconPath( $info, $i ) );
+					$icon = Achievement::getAchievementIcon( $config, $lang,
+						Achievement::getIconPath( $info, $i ) );
 					$isEarned = array_key_exists( $suffixedKey, $earnedAchvs );
 					$timestamp = $earnedAchvs[$suffixedKey] ?? null;
 					$new = $this->getDataAchievement( $suffixedKey, $icon, $target, $isEarned, $timestamp );
@@ -265,7 +267,9 @@ class SpecialAchievements extends SpecialPage {
 				$isEarned ? 'earned' : 'not-earning',
 			] ),
 			// Keep the badge a surprise until it is earned
-			'text-icon' => $isEarned ? $icon : Achievement::getAchievementIcon( $this->getLanguage(),
+			'text-icon' => $isEarned ? $icon : Achievement::getAchievementIcon(
+				$this->getConfig(),
+				$this->getLanguage(),
 				'extensions/AchievementBadges/images/achievement-icon-hidden.svg' ),
 			'text-name' => $this->msg( "achievementbadges-achievement-name-$key", $user->getName() )->text(),
 		];

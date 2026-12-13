@@ -5,6 +5,7 @@ namespace MediaWiki\Extension\AchievementBadges;
 use FatalError;
 use Language;
 use LogPage;
+use MediaWiki\Config\Config;
 use MediaWiki\MainConfigNames;
 use MediaWiki\MediaWikiServices;
 use MWException;
@@ -101,38 +102,38 @@ class Achievement {
 	}
 
 	/**
+	 * @param Config $config
 	 * @param Language $lang
 	 * @param string|array|null $path
 	 * @return string
 	 */
-	public static function getAchievementIcon( Language $lang, $path = null ): string {
+	public static function getAchievementIcon( Config $config, Language $lang, $path = null ): string {
 		if ( $path === null ) {
-			$config = MediaWikiServices::getInstance()->getMainConfig();
 			$path = $config->get( Constants::CONFIG_KEY_ACHIEVEMENT_FALLBACK_ICON );
 		}
-		return self::getImageForLanguage( $lang, $path );
+		return self::getImageForLanguage( $config, $lang, $path );
 	}
 
 	/**
+	 * @param Config $config
 	 * @param Language $lang
 	 * @param string|array|null $path
 	 * @return string
 	 */
-	public static function getAchievementOgImage( Language $lang, $path = null ): string {
+	public static function getAchievementOgImage( Config $config, Language $lang, $path = null ): string {
 		if ( $path === null ) {
-			$config = MediaWikiServices::getInstance()->getMainConfig();
 			$path = $config->get( Constants::CONFIG_KEY_ACHIEVEMENT_FALLBACK_OG_IMAGE );
 		}
-		return self::getImageForLanguage( $lang, $path );
+		return self::getImageForLanguage( $config, $lang, $path );
 	}
 
 	/**
+	 * @param Config $config
 	 * @param Language $lang
 	 * @param string|array $path
 	 * @return string
 	 */
-	public static function getImageForLanguage( Language $lang, $path ): string {
-		$config = MediaWikiServices::getInstance()->getMainConfig();
+	public static function getImageForLanguage( Config $config, Language $lang, $path ): string {
 		if ( is_array( $path ) ) {
 			if ( array_key_exists( $lang->getCode(), $path ) ) {
 				$path = $path[$lang->getCode()];

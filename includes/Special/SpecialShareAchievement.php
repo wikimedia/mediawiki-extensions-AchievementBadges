@@ -165,7 +165,7 @@ class SpecialShareAchievement extends SpecialPage {
 			return false;
 		}
 		[ , , $index ] = Achievement::extractKeySegments( $this->suffixedKey );
-		$iconPath = Achievement::getAchievementIcon( $this->obtainerLang,
+		$iconPath = Achievement::getAchievementIcon( $this->getConfig(), $this->obtainerLang,
 			Achievement::getIconPath( $registry, $index ) );
 		$achvName = $this->achvNameMsg->text();
 		$obtainerText = $this->obtainer->getName();
@@ -262,7 +262,7 @@ class SpecialShareAchievement extends SpecialPage {
 		$achvName = $achvNameMsg->inLanguage( $obtainerLang )->text();
 		$registry = $this->registry;
 		$ogImagePath = $registry['og-image'] ?? $registry['icon'] ?? null;
-		$ogImagePath = Achievement::getAchievementOgImage( $obtainerLang, $ogImagePath );
+		$ogImagePath = Achievement::getAchievementOgImage( $this->getConfig(), $obtainerLang, $ogImagePath );
 
 		$meta = [];
 

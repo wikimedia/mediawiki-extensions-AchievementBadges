@@ -273,7 +273,8 @@ class AchievementTest extends MediaWikiIntegrationTestCase {
 	public function testGetImageForLanguage( $langCode, $path, $expected ) {
 		$this->overrideConfigValue( MainConfigNames::ScriptPath, '/wiki' );
 		$lang = $this->getServiceContainer()->getLanguageFactory()->getLanguage( $langCode );
-		$this->assertEquals( $expected, Achievement::getAchievementIcon( $lang, $path ),
+		$config = $this->getServiceContainer()->getMainConfig();
+		$this->assertEquals( $expected, Achievement::getAchievementIcon( $config, $lang, $path ),
 			"Should be $expected" );
 	}
 
@@ -284,7 +285,8 @@ class AchievementTest extends MediaWikiIntegrationTestCase {
 		$this->overrideConfigValue( MainConfigNames::ScriptPath, '/wiki' );
 		$lang = $this->getServiceContainer()->getLanguageFactory()->getLanguage( 'en' );
 		$this->overrideConfigValue( Constants::CONFIG_KEY_ACHIEVEMENT_FALLBACK_ICON, 'foo/bar.svg' );
-		$this->assertEquals( '/wiki/foo/bar.svg', Achievement::getAchievementIcon( $lang ),
+		$config = $this->getServiceContainer()->getMainConfig();
+		$this->assertEquals( '/wiki/foo/bar.svg', Achievement::getAchievementIcon( $config, $lang ),
 			'A call without any parameter falls back' );
 	}
 
@@ -295,7 +297,8 @@ class AchievementTest extends MediaWikiIntegrationTestCase {
 		$this->overrideConfigValue( MainConfigNames::ScriptPath, '/wiki' );
 		$lang = $this->getServiceContainer()->getLanguageFactory()->getLanguage( 'en' );
 		$this->overrideConfigValue( Constants::CONFIG_KEY_ACHIEVEMENT_FALLBACK_OG_IMAGE, 'foo/bar.png' );
-		$this->assertEquals( '/wiki/foo/bar.png', Achievement::getAchievementOgImage( $lang ),
+		$config = $this->getServiceContainer()->getMainConfig();
+		$this->assertEquals( '/wiki/foo/bar.png', Achievement::getAchievementOgImage( $config, $lang ),
 			'A call without any parameter falls back' );
 	}
 
