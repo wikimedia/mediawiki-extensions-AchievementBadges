@@ -200,5 +200,17 @@
 	"achievementbadges-achievement-description-collaborated-page-1": "Shan isticmaale oo kale ayaa wax ka beddelay hal bog oo aad abuurtay {{GENDER:$1|adigu}}.",
 	"achievementbadges-achievement-name-collaborated-page-2": "Isku dar",
 	"achievementbadges-achievement-hint-collaborated-page-2": "Bogagga qaar waxay ugu dambayn noqdaan hanti ay wada leeyihiin dhammaan dadka.",
-	"achievementbadges-achievement-description-collaborated-page-2": "20 isticmaale oo kale ayaa wax ka beddelay hal bog oo aad abuurtay {{GENDER:$1|adigu}}."
+	"achievementbadges-achievement-description-collaborated-page-2": "20 isticmaale oo kale ayaa wax ka beddelay hal bog oo aad abuurtay {{GENDER:$1|adigu}}.",
+	"group-achievement-manager": "Maareeyayaasha guulaha",
+	"group-achievement-manager-member": "{{GENDER:$1|maareeyaha guulaha}}",
+	"grouppage-achievement-manager": "{{ns:project}}:Maareeyayaasha guulaha",
+	"right-achievementbadges-backfill": "Bixi guulaha laga soo helay diiwaannadii hore",
+	"action-achievementbadges-backfill": "Bixi guulaha laga soo helay diiwaannadii hore",
+	"grant-achievementbadges-backfill": "Bixi guulaha laga soo helay diiwaannadii hore",
+	"apihelp-backfillachievements-summary": "Sii guusha isticmaalayaasha kasbaday ka hor intaysan jirin, iyadoo laga soo helayo diiwaannadii hore.",
+	"apihelp-backfillachievements-param-key": "Guusha la bixinayo.",
+	"apihelp-backfillachievements-param-notify": "Ogeysii isticmaalayaasha guusha. Haddii aan la adeegsan, guusha waa la bixinayaa iyada oo aan ogeysiisyo la dirin.",
+	"apihelp-backfillachievements-param-dryrun": "Kaliya tiri isticmaalayaasha heli lahaa heer kasta, adigoon waxba bixin. Haddii aan la adeegsan, hawl ayaa safka la gelinayaa si guusha loo bixiyo.",
+	"apihelp-backfillachievements-example-dryrun": "Tiri isticmaalayaasha heli lahaa guusha bogga wadajirka ah.",
+	"apihelp-backfillachievements-example-run": "Bixi guusha bogga wadajirka ah"
 }

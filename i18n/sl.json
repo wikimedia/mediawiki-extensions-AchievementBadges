@@ -192,5 +192,17 @@
 	"achievementbadges-achievement-description-collaborated-page-1": "Pet drugih uporabnikov je urejalo stran, ki {{GENDER:$1|ste jo ustvarili}}.",
 	"achievementbadges-achievement-name-collaborated-page-2": "Mozaik",
 	"achievementbadges-achievement-hint-collaborated-page-2": "Nekatere strani so na koncu last vseh.",
-	"achievementbadges-achievement-description-collaborated-page-2": "20 drugih uporabnikov je urejalo stran, ki {{GENDER:$1|ste jo ustvarili}}."
+	"achievementbadges-achievement-description-collaborated-page-2": "20 drugih uporabnikov je urejalo stran, ki {{GENDER:$1|ste jo ustvarili}}.",
+	"group-achievement-manager": "Upravitelji dosežkov",
+	"group-achievement-manager-member": "{{GENDER:$1|upravitelj dosežkov|upraviteljica dosežkov|upravitelj_ica dosežkov}}",
+	"grouppage-achievement-manager": "{{ns:project}}:Upravitelji dosežkov",
+	"right-achievementbadges-backfill": "Podeli dosežke iz preteklih zapisov",
+	"action-achievementbadges-backfill": "podeli dosežke iz preteklih zapisov",
+	"grant-achievementbadges-backfill": "Podeli dosežke iz preteklih zapisov",
+	"apihelp-backfillachievements-summary": "Dodelitev dosežka uporabnikom, ki so si ga zaslužili, preden je obstajal, na podlagi preteklih zapisov.",
+	"apihelp-backfillachievements-param-key": "Dosežek za podelitev.",
+	"apihelp-backfillachievements-param-notify": "Obvesti uporabnike o dosežku. Brez tega se dosežek podeli brez obvestil.",
+	"apihelp-backfillachievements-param-dryrun": "Preštej samo uporabnike, ki bi dosegli posamezno raven, ne da bi karkoli podelili. Brez tega se opravilo postavi v čakalno vrsto za podelitev dosežka.",
+	"apihelp-backfillachievements-example-dryrun": "Preštej uporabnike, ki bi dobili dosežek sodelovalne strani",
+	"apihelp-backfillachievements-example-run": "Dodelitev dosežka sodelovalne strani"
 }
