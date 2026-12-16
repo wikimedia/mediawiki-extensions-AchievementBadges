@@ -205,5 +205,17 @@
 	"achievementbadges-achievement-description-collaborated-page-1": "有五名用户编辑了{{GENDER:$1|您}}创建的页面。",
 	"achievementbadges-achievement-name-collaborated-page-2": "拼为一体",
 	"achievementbadges-achievement-hint-collaborated-page-2": "页面，终会属于每个人。",
-	"achievementbadges-achievement-description-collaborated-page-2": "有20名用户编辑了{{GENDER:$1|您}}创建的页面。"
+	"achievementbadges-achievement-description-collaborated-page-2": "有20名用户编辑了{{GENDER:$1|您}}创建的页面。",
+	"group-achievement-manager": "成就管理员",
+	"group-achievement-manager-member": "{{GENDER:$1|成就管理员}}",
+	"grouppage-achievement-manager": "{{ns:project}}:成就管理员",
+	"right-achievementbadges-backfill": "根据过往记录授予成就",
+	"action-achievementbadges-backfill": "根据过往记录授予成就",
+	"grant-achievementbadges-backfill": "根据过往记录授予成就",
+	"apihelp-backfillachievements-summary": "根据过往记录，向在成就设立之前就已达成的用户授予成就。",
+	"apihelp-backfillachievements-param-key": "要授予的成就。",
+	"apihelp-backfillachievements-param-notify": "通知用户已获得成就。若不启用此参数，则成就授予时不会发送通知。",
+	"apihelp-backfillachievements-param-dryrun": "仅对可以获得相应成就的用户做出统计而不授予成就。若不启用此参数，则会创建任务来授予成就。",
+	"apihelp-backfillachievements-example-dryrun": "统计可以获得collaborated-page成就的用户数",
+	"apihelp-backfillachievements-example-run": "授予collaborated-page成就"
 }
